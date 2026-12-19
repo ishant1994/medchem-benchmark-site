@@ -1,0 +1,2197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>10.1021/acs.jmedchem.5c01454 — Question Set</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%231c6b6b%22%3E%3Cpath%20d%3D%22M8.6%202.6%20L16%206.85%20L16%2015.35%20L8.6%2019.6%20L1.2%2015.35%20L1.2%206.85%20Z%22%2F%3E%3Cpath%20d%3D%22M16.2%2015.5%20L18.6%2017%22%20stroke%3D%22%231c6b6b%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2220.8%22%20cy%3D%2218.4%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;600;650&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+
+/* Layout: single reading column; questions as self-contained cards, choices in a
+   responsive structure grid. Journal-serif headings, mono for SMILES and labels. */
+:root{
+  --paper:#fbfaf7; --ink:#1b1c1e; --muted:#6a6d73; --rule:#e2ded6;
+  --card:#ffffff; --accent:#1c6b6b; --gold:#0f7a4f; --goldbg:#eaf6ee;
+  --warn:#9a4a1f; --code:#f3f1ec;
+  --serif:"Spectral",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#15161a; --ink:#e8e6e1; --muted:#9a9ca2; --rule:#2c2e34;
+  --card:#1c1e23; --accent:#6fc0bb; --gold:#5fd39a; --goldbg:#16302a;
+  --warn:#e0a173; --code:#22242a; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#15161a; --ink:#e8e6e1; --muted:#9a9ca2; --rule:#2c2e34;
+  --card:#1c1e23; --accent:#6fc0bb; --gold:#5fd39a; --goldbg:#16302a;
+  --warn:#e0a173; --code:#22242a; color-scheme:dark;}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:15px;line-height:1.6;}
+.wrap{max-width:62rem;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:2.5rem 4rem;}
+h1{font-family:var(--serif);font-size:clamp(1.6rem,4vw,2.3rem);line-height:1.15;
+  margin:0 0 .4rem;text-wrap:balance;font-weight:600;letter-spacing:-.01em;}
+h2{font-family:var(--serif);font-size:1.4rem;font-weight:600;margin:3rem 0 .25rem;
+  text-wrap:balance;}
+h3{font-family:var(--sans);font-size:.78rem;font-weight:650;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--muted);margin:0 0 .75rem;}
+p{margin:0 0 .9rem;max-width:68ch}
+.lede{font-size:1.02rem;color:var(--muted);max-width:66ch;margin-bottom:1.5rem}
+.meta{display:flex;flex-wrap:wrap;gap:.4rem .5rem;margin:0 0 2rem;padding:0;list-style:none}
+.meta li{font-family:var(--mono);font-size:.72rem;border:1px solid var(--rule);
+  border-radius:3px;padding:.2rem .5rem;color:var(--muted);background:var(--card)}
+.meta li b{color:var(--ink);font-weight:600}
+.lede a.doi{color:var(--accent);font-family:var(--mono);font-size:.82rem;
+  text-decoration:none;border-bottom:1px solid var(--rule)}
+.prov{font-size:.78rem;color:var(--muted);margin:0 0 1rem;max-width:none;
+  border-left:2px solid var(--rule);padding-left:.7rem}
+.prov b{color:var(--ink);font-weight:600}
+.note{border-left:2px solid var(--accent);padding:.1rem 0 .1rem 1rem;
+  margin:1.25rem 0 2rem;color:var(--muted);font-size:.88rem;max-width:72ch}
+.note b{color:var(--ink)}
+.tag{font-family:var(--mono);font-size:.68rem;border:1px solid var(--rule);
+  border-radius:3px;padding:.05rem .3rem;color:var(--muted);margin-right:.2rem}
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:6px;
+  background:var(--card);margin:0 0 1rem}
+.scroll table{border-collapse:collapse;width:100%;font-size:.82rem}.dag-basis{margin:12px 0 6px;font-size:13px;opacity:.85}table.conf{width:100%;border-collapse:collapse;margin:14px 0 22px;font-size:13px}table.conf th{text-align:left;padding:6px 10px;border-bottom:1px solid var(--line);opacity:.65;font-weight:600}table.conf td{padding:7px 10px;border-bottom:1px solid var(--line);vertical-align:top}table.conf td:first-child{white-space:nowrap;opacity:.8;width:1%}
+.scroll th,.scroll td{text-align:left;padding:.4rem .6rem;
+  border-bottom:1px solid var(--rule);white-space:nowrap}
+.scroll th{font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);font-weight:650}
+.scroll td.n,.scroll th.n{text-align:right;font-family:var(--mono);
+  font-variant-numeric:tabular-nums}
+.scroll tr:last-child td{border-bottom:0}
+.back{font-size:.8rem;margin:0 0 1.25rem}
+.back a{color:var(--muted);text-decoration:none;font-family:var(--mono);font-size:.75rem}
+.back a:hover{color:var(--accent)}
+.q{border:1px solid var(--rule);border-radius:6px;background:var(--card);
+  padding:1.25rem;margin:1.25rem 0}
+.qhead{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:baseline;
+  border-bottom:1px solid var(--rule);padding-bottom:.7rem;margin-bottom:1rem}
+.qid{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.ask{font-family:var(--serif);font-size:1.08rem;margin:0 0 1rem;max-width:62ch}
+.grid{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.choice{border:1px solid var(--rule);border-radius:5px;padding:.6rem;background:var(--paper);
+  min-width:0;display:flex;flex-direction:column;gap:.35rem}
+.choice.is-gold{border-color:var(--gold);background:var(--goldbg)}
+.choice .top{display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.letter{font-family:var(--mono);font-weight:650;font-size:.95rem}
+.cid{font-family:var(--mono);font-size:.72rem;color:var(--muted)}
+.val{font-family:var(--mono);font-size:.8rem;font-variant-numeric:tabular-nums}
+.is-gold .val{color:var(--gold);font-weight:650}
+.struct{display:flex;justify-content:center}
+.struct svg{max-width:100%;height:auto}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .struct svg{
+  filter:invert(.92) hue-rotate(180deg)}}
+:root[data-theme="dark"] .struct svg{filter:invert(.92) hue-rotate(180deg)}
+.nostruct{font-family:var(--mono);font-size:.7rem;color:var(--warn);padding:1.5rem 0;
+  text-align:center}
+table{border-collapse:collapse;font-size:.85rem;margin:.5rem 0 1rem;width:auto}
+th,td{text-align:left;padding:.3rem .8rem .3rem 0;border-bottom:1px solid var(--rule)}
+th{font-size:.7rem;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);
+  font-weight:650}
+td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.scroll{overflow-x:auto}
+details{border-top:1px solid var(--rule);margin-top:1rem;padding-top:.7rem}
+details.mi summary{color:var(--accent)}
+figure.mifig{margin:1.4rem 0 0;max-width:46rem}
+.ftag{display:block;margin-top:.3rem;font-family:var(--sans);font-size:.76rem;
+  letter-spacing:.05em;text-transform:uppercase;color:var(--muted);opacity:.8}
+figure.mifig img{width:100%;border:1px solid var(--rule);border-radius:7px;
+  background:#fff}
+figure.mifig figcaption{font-size:.95rem;color:var(--muted);margin-top:.55rem;
+  line-height:1.55;max-width:46rem}
+pre.mi{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--mono);
+  font-size:.76rem;line-height:1.55;background:var(--code);padding:.9rem 1rem;
+  border-radius:7px;margin:.7rem 0 0;max-height:34rem;overflow-y:auto}
+summary{cursor:pointer;font-size:.8rem;font-weight:600;color:var(--accent)}
+summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.dag{margin:1rem 0 2rem}
+.pose{margin:.6rem 0 .9rem;max-width:46rem}
+.pose img{width:100%;border:1px solid var(--line);border-radius:7px;background:#fff}
+.pose .cap{font-size:.98rem;line-height:1.55;color:var(--ink);margin-top:.5rem;
+  max-width:60rem}
+.pose .dim{color:var(--dim)}
+.edge{border-left:2px solid var(--line);padding:.35rem 0 .35rem .8rem;margin:.25rem 0}
+.edge .cid{font-weight:650;font-family:ui-monospace,Menlo,monospace}
+.edge .arrow{margin:0 .45rem;color:var(--dim)}
+.edge .why{color:var(--ink);margin-left:.5rem}
+.edge .sim{color:var(--dim);font-size:.8rem;margin-left:.6rem}
+.edge .warn{color:#9b2226;font-size:.8rem;margin-left:.6rem}
+.edge .q{margin:.3rem 0 0;padding:.25rem 0 .25rem .7rem;border-left:2px solid var(--line);
+  color:var(--dim);font-size:.84rem;font-style:italic;max-width:76ch}
+.narr{font-size:.92rem;color:var(--ink);margin-top:.8rem;max-width:68ch;
+  white-space:pre-wrap}
+blockquote{margin:.8rem 0 0;padding:.6rem .9rem;border-left:3px solid var(--accent);
+  background:var(--code);font-family:var(--serif);font-size:.95rem;max-width:64ch}
+blockquote cite{display:block;font-family:var(--sans);font-size:.72rem;
+  font-style:normal;color:var(--muted);margin-top:.4rem}
+code{font-family:var(--mono);font-size:.78rem;background:var(--code);
+  padding:.1rem .3rem;border-radius:3px;word-break:break-all}
+.none{color:var(--muted);font-style:italic;font-size:.88rem}
+.rgroups{display:grid;gap:.6rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  margin:.6rem 0}
+.rg{border:1px dashed var(--rule);border-radius:5px;padding:.5rem;text-align:center}
+.rg .lbl{font-family:var(--mono);font-size:.74rem;color:var(--accent);font-weight:650}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="back"><a href="index.html">← all papers</a> · <a href="problems/10-1021-acs-jmedchem-5c01454/">raw problems (JSON)</a></p>
+<h1>Giving an Enzyme Scissors: Serotonin Derivatives as Potent Organocatalytic Switches for DNA Repair Enzyme OGG1</h1>
+<p class="lede">10.1021/acs.jmedchem.5c01454 · <a class="doi" target="_blank" rel="noopener" href="https://doi.org/10.1021/acs.jmedchem.5c01454">10.1021/acs.jmedchem.5c01454</a> · every generated question for this paper, with the structures drawn and the answer key marked.</p>
+<ul class="meta">
+<li><b>2</b> SAR questions</li>
+<li><b>0</b> library questions</li>
+<li><b>12</b> prompts across evidence levels</li>
+<li>PDB <b>9FNV</b> (own)</li>
+<li>PDB <b>9FNU</b> (own)</li>
+<li>PDB <b>1HU0</b> (cited)</li>
+<li>OGG1 AC50</li>
+</ul>
+<h2>Where the data came from</h2>
+<p class="lede">56 of 56 compounds in this paper had their published IUPAC name parsed to a structure. Of those, 50 are additionally confirmed against a molecular formula or exact mass printed in the paper; the remaining 6 rest on the parsed name alone, their characterisation data being in the Supporting Information, which is not read here. A structure contradicted by a printed formula is rejected outright. Only those can appear in a question. The measured values come from the tables below.</p>
+<div class="scroll"><table><thead><tr><th>table</th><th>endpoint</th><th>assay</th><th>printed unit</th><th class="n">compounds</th></tr></thead><tbody>
+<tr><td>Table 1</td><td>potency target</td><td>OGG1 AC50</td><td>nM</td><td class="n">2</td></tr>
+<tr><td>Table 2</td><td>potency target</td><td>OGG1 AC50</td><td>nM</td><td class="n">13</td></tr>
+<tr><td>Table 3</td><td>potency target</td><td>OGG1 AC50</td><td>nM</td><td class="n">3</td></tr>
+<tr><td>Table 4</td><td>potency target</td><td>OGG1 AC50</td><td>nM</td><td class="n">9</td></tr>
+<tr><td>Table 5</td><td>clint hlm, cytotox ic50, efflux ratio, papp caco2, potency t</td><td>Caco-2 A-B, Caco-2 B-A, Caco-2 efflux ratio, OGG1 AC</td><td>e-6cm/s, min, nM, ratio, uL/min/mg, μM</td><td class="n">2</td></tr>
+</tbody></table></div>
+<p class="note"><b>Rounds:</b> 2 (Table 2 → Table 4). Compound numbering rises with table order, which is the independent check that these tables really are successive rounds, so round-conditioned levels are built for this paper.</p>
+<h2>SAR questions</h2>
+<p class="lede">Each card is one question. The marked choice is the measured best; values are shown for review and are not in the prompt.</p>
+<div class="q">
+<div class="qhead"><span class="qid">9b474c3768</span><span class="qid">potency_target</span><span class="qid">OGG1 AC50</span><span class="qid">levels: L0, L0, L1_lineage, L1_lineage, L1_lineage, L1_lineage</span></div>
+<p class="ask">Rank the compounds below by measured OGG1 AC50, lowest first, reported in nM.</p>
+<p class="prov">choices from <b>Table 3, Table 4, Table 5</b> · gaps 40 → 580 (14.5×) → 6400 (11.0×) nM</p>
+<div class="grid">
+<div class="choice is-gold"><div class="top"><span class="letter">A</span><span class="cid">38 · Table 4</span></div><div class="struct">
+<svg version='1.1' baseProfile='full'
+              xmlns='http://www.w3.org/2000/svg'
+                      xmlns:rdkit='http://www.rdkit.org/xml'
+                      xmlns:xlink='http://www.w3.org/1999/xlink'
+                  xml:space='preserve'
+width='300px' height='200px' viewBox='0 0 300 200'>
+<!-- END OF HEADER -->
+<path class='bond-0 atom-0 atom-1' d='M 79.6,35.9 L 85.6,49.4' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-0 atom-0 atom-1' d='M 85.6,49.4 L 91.5,62.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-1 atom-1 atom-2' d='M 91.5,62.9 L 127.7,67.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-2 atom-2 atom-3' d='M 127.7,67.0 L 142.4,100.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-3 atom-3 atom-4' d='M 142.4,100.4 L 123.9,131.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-3 atom-3 atom-4' d='M 145.1,106.6 L 130.7,131.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-4 atom-4 atom-5' d='M 123.9,131.9 L 133.5,142.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-4 atom-4 atom-5' d='M 133.5,142.6 L 143.1,153.4' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-5 atom-5 atom-6' d='M 153.3,156.9 L 167.5,150.7' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-5 atom-5 atom-6' d='M 167.5,150.7 L 181.6,144.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-6 atom-6 atom-7' d='M 181.6,144.5 L 214.8,159.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-7 atom-7 atom-8' d='M 214.8,159.6 L 244.5,138.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-7 atom-7 atom-8' d='M 214.2,153.3 L 238.7,135.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-8 atom-8 atom-9' d='M 244.5,138.3 L 240.9,102.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-9 atom-9 atom-10' d='M 240.9,102.0 L 207.7,86.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-9 atom-9 atom-10' d='M 235.8,105.7 L 208.3,93.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-10 atom-10 atom-11' d='M 207.7,86.9 L 178.0,108.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-11 atom-9 atom-12' d='M 240.9,102.0 L 252.8,93.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-11 atom-9 atom-12' d='M 252.8,93.5 L 264.6,85.0' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-12 atom-8 atom-13' d='M 244.5,138.3 L 259.0,144.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-12 atom-8 atom-13' d='M 259.0,144.8 L 273.5,151.4' style='fill:none;fill-rule:evenodd;stroke:#33CCCC;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-13 atom-4 atom-14' d='M 123.9,131.9 L 87.6,135.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-14 atom-14 atom-15' d='M 87.6,135.5 L 66.4,105.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-15 atom-15 atom-16' d='M 66.4,105.8 L 50.8,107.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-15 atom-15 atom-16' d='M 50.8,107.3 L 35.2,108.9' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-15 atom-15 atom-16' d='M 63.8,111.6 L 49.7,113.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-15 atom-15 atom-16' d='M 49.7,113.0 L 35.7,114.3' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-16 atom-16 atom-17' d='M 27.2,115.8 L 21.1,129.2' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-16 atom-16 atom-17' d='M 21.1,129.2 L 15.0,142.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-17 atom-17 atom-18' d='M 15.0,142.6 L 36.3,172.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-17 atom-17 atom-18' d='M 21.3,142.0 L 38.9,166.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-18 atom-18 atom-19' d='M 36.3,172.3 L 72.6,168.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-19 atom-11 atom-3' d='M 178.0,108.2 L 142.4,100.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-20 atom-14 atom-19' d='M 87.6,135.5 L 72.6,168.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-20 atom-14 atom-19' d='M 81.3,136.1 L 68.9,163.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-21 atom-11 atom-6' d='M 178.0,108.2 L 181.6,144.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-21 atom-11 atom-6' d='M 173.0,112.7 L 175.8,141.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 91.2,62.2 L 91.5,62.9 L 93.3,63.1' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 125.9,66.8 L 127.7,67.0 L 128.5,68.6' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 213.2,158.8 L 214.8,159.6 L 216.3,158.5' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 209.3,87.7 L 207.7,86.9 L 206.2,88.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 67.4,107.3 L 66.4,105.8 L 65.6,105.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 15.3,142.0 L 15.0,142.6 L 16.1,144.1' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 35.2,170.8 L 36.3,172.3 L 38.1,172.1' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 70.8,168.9 L 72.6,168.7 L 73.3,167.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path class='atom-0' d='M 56.9 24.3
+L 58.3 24.3
+L 58.3 28.7
+L 63.6 28.7
+L 63.6 24.3
+L 65.0 24.3
+L 65.0 34.7
+L 63.6 34.7
+L 63.6 29.9
+L 58.3 29.9
+L 58.3 34.7
+L 56.9 34.7
+L 56.9 24.3
+' fill='#0000FF'/>
+<path class='atom-0' d='M 67.0 34.3
+Q 67.3 33.7, 67.9 33.3
+Q 68.5 32.9, 69.3 32.9
+Q 70.3 32.9, 70.9 33.5
+Q 71.5 34.0, 71.5 35.0
+Q 71.5 36.1, 70.7 37.0
+Q 70.0 37.9, 68.4 39.1
+L 71.6 39.1
+L 71.6 39.8
+L 67.0 39.8
+L 67.0 39.2
+Q 68.3 38.3, 69.0 37.6
+Q 69.8 36.9, 70.1 36.3
+Q 70.5 35.7, 70.5 35.1
+Q 70.5 34.4, 70.2 34.1
+Q 69.8 33.7, 69.3 33.7
+Q 68.7 33.7, 68.4 33.9
+Q 68.0 34.1, 67.7 34.6
+L 67.0 34.3
+' fill='#0000FF'/>
+<path class='atom-0' d='M 74.6 24.3
+L 77.9 29.8
+Q 78.3 30.3, 78.8 31.3
+Q 79.4 32.3, 79.4 32.4
+L 79.4 24.3
+L 80.8 24.3
+L 80.8 34.7
+L 79.3 34.7
+L 75.7 28.7
+Q 75.3 28.0, 74.8 27.2
+Q 74.4 26.4, 74.3 26.1
+L 74.3 34.7
+L 72.9 34.7
+L 72.9 24.3
+L 74.6 24.3
+' fill='#0000FF'/>
+<path class='atom-5' d='M 145.9 154.0
+L 149.3 159.4
+Q 149.6 160.0, 150.2 161.0
+Q 150.7 161.9, 150.7 162.0
+L 150.7 154.0
+L 152.1 154.0
+L 152.1 164.3
+L 150.7 164.3
+L 147.1 158.3
+Q 146.6 157.6, 146.2 156.8
+Q 145.7 156.0, 145.6 155.8
+L 145.6 164.3
+L 144.3 164.3
+L 144.3 154.0
+L 145.9 154.0
+' fill='#0000FF'/>
+<path class='atom-5' d='M 144.1 165.3
+L 145.5 165.3
+L 145.5 169.7
+L 150.8 169.7
+L 150.8 165.3
+L 152.2 165.3
+L 152.2 175.7
+L 150.8 175.7
+L 150.8 170.9
+L 145.5 170.9
+L 145.5 175.7
+L 144.1 175.7
+L 144.1 165.3
+' fill='#0000FF'/>
+<path class='atom-12' d='M 265.8 80.7
+Q 265.8 78.3, 267.0 76.9
+Q 268.3 75.5, 270.6 75.5
+Q 272.9 75.5, 274.1 76.9
+Q 275.3 78.3, 275.3 80.7
+Q 275.3 83.3, 274.1 84.7
+Q 272.8 86.1, 270.6 86.1
+Q 268.3 86.1, 267.0 84.7
+Q 265.8 83.3, 265.8 80.7
+M 270.6 84.9
+Q 272.1 84.9, 273.0 83.9
+Q 273.8 82.8, 273.8 80.7
+Q 273.8 78.7, 273.0 77.7
+Q 272.1 76.7, 270.6 76.7
+Q 269.0 76.7, 268.1 77.7
+Q 267.3 78.7, 267.3 80.7
+Q 267.3 82.8, 268.1 83.9
+Q 269.0 84.9, 270.6 84.9
+' fill='#FF0000'/>
+<path class='atom-12' d='M 276.9 75.6
+L 278.3 75.6
+L 278.3 80.0
+L 283.6 80.0
+L 283.6 75.6
+L 285.0 75.6
+L 285.0 85.9
+L 283.6 85.9
+L 283.6 81.2
+L 278.3 81.2
+L 278.3 85.9
+L 276.9 85.9
+L 276.9 75.6
+' fill='#FF0000'/>
+<path class='atom-13' d='M 274.7 148.2
+L 280.8 148.2
+L 280.8 149.3
+L 276.1 149.3
+L 276.1 152.5
+L 280.3 152.5
+L 280.3 153.7
+L 276.1 153.7
+L 276.1 158.5
+L 274.7 158.5
+L 274.7 148.2
+' fill='#33CCCC'/>
+<path class='atom-16' d='M 27.8 104.2
+L 31.1 109.7
+Q 31.5 110.2, 32.0 111.2
+Q 32.6 112.2, 32.6 112.3
+L 32.6 104.2
+L 34.0 104.2
+L 34.0 114.6
+L 32.6 114.6
+L 28.9 108.6
+Q 28.5 107.9, 28.0 107.1
+Q 27.6 106.3, 27.5 106.0
+L 27.5 114.6
+L 26.1 114.6
+L 26.1 104.2
+L 27.8 104.2
+' fill='#0000FF'/>
+</svg>
+</div><div class="val">40 nM ◂ answer</div></div>
+<div class="choice"><div class="top"><span class="letter">B</span><span class="cid">34 · Table 3</span></div><div class="struct">
+<svg version='1.1' baseProfile='full'
+              xmlns='http://www.w3.org/2000/svg'
+                      xmlns:rdkit='http://www.rdkit.org/xml'
+                      xmlns:xlink='http://www.w3.org/1999/xlink'
+                  xml:space='preserve'
+width='300px' height='200px' viewBox='0 0 300 200'>
+<!-- END OF HEADER -->
+<path class='bond-0 atom-0 atom-1' d='M 22.6,104.3 L 36.3,95.7' style='fill:none;fill-rule:evenodd;stroke:#33CCCC;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-0 atom-0 atom-1' d='M 36.3,95.7 L 50.0,87.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-1 atom-1 atom-2' d='M 50.0,87.1 L 83.3,104.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-1 atom-1 atom-2' d='M 55.5,83.6 L 83.0,98.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-2 atom-2 atom-3' d='M 83.3,104.7 L 115.1,84.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-3 atom-3 atom-4' d='M 115.1,84.7 L 151.3,95.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-4 atom-4 atom-5' d='M 151.3,95.0 L 172.3,63.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-4 atom-4 atom-5' d='M 148.9,88.5 L 165.3,64.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-5 atom-5 atom-6' d='M 172.3,63.8 L 163.2,52.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-5 atom-5 atom-6' d='M 163.2,52.3 L 154.2,40.8' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-6 atom-6 atom-7' d='M 143.8,36.2 L 128.8,41.7' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-6 atom-6 atom-7' d='M 128.8,41.7 L 113.7,47.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-7 atom-7 atom-8' d='M 113.7,47.2 L 80.5,29.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-8 atom-8 atom-9' d='M 80.5,29.5 L 48.7,49.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-8 atom-8 atom-9' d='M 80.8,36.1 L 54.4,52.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-9 atom-5 atom-10' d='M 172.3,63.8 L 209.8,62.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-10 atom-10 atom-11' d='M 209.8,62.5 L 229.8,94.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-11 atom-11 atom-12' d='M 229.8,94.3 L 246.0,93.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-11 atom-11 atom-12' d='M 246.0,93.7 L 262.1,93.2' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-11 atom-11 atom-12' d='M 232.9,88.6 L 247.4,88.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-11 atom-11 atom-12' d='M 247.4,88.0 L 261.9,87.5' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-12 atom-12 atom-13' d='M 270.9,86.4 L 277.9,73.1' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-12 atom-12 atom-13' d='M 277.9,73.1 L 285.0,59.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-13 atom-13 atom-14' d='M 285.0,59.7 L 265.0,27.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-13 atom-13 atom-14' d='M 278.5,60.0 L 262.0,33.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-14 atom-14 atom-15' d='M 265.0,27.9 L 227.4,29.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-15 atom-4 atom-16' d='M 151.3,95.0 L 164.2,130.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-16 atom-16 atom-17' d='M 164.2,130.4 L 201.2,136.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-17 atom-17 atom-18' d='M 201.2,136.8 L 206.5,151.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-17 atom-17 atom-18' d='M 206.5,151.2 L 211.7,165.6' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-18 atom-1 atom-9' d='M 50.0,87.1 L 48.7,49.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-19 atom-10 atom-15' d='M 209.8,62.5 L 227.4,29.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-19 atom-10 atom-15' d='M 216.4,62.2 L 230.9,34.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-20 atom-7 atom-3' d='M 113.7,47.2 L 115.1,84.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-20 atom-7 atom-3' d='M 119.5,51.0 L 120.6,80.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 81.6,103.8 L 83.3,104.7 L 84.8,103.7' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 82.2,30.4 L 80.5,29.5 L 78.9,30.5' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 50.3,48.5 L 48.7,49.5 L 48.7,51.4' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 228.8,92.7 L 229.8,94.3 L 230.6,94.3' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 284.6,60.4 L 285.0,59.7 L 284.0,58.1' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 266.0,29.5 L 265.0,27.9 L 263.1,27.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 229.3,29.2 L 227.4,29.2 L 226.6,30.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 163.5,128.6 L 164.2,130.4 L 166.0,130.7' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 199.4,136.5 L 201.2,136.8 L 201.5,137.6' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path class='atom-0' d='M 15.0 101.7
+L 21.3 101.7
+L 21.3 103.0
+L 16.4 103.0
+L 16.4 106.2
+L 20.8 106.2
+L 20.8 107.4
+L 16.4 107.4
+L 16.4 112.4
+L 15.0 112.4
+L 15.0 101.7
+' fill='#33CCCC'/>
+<path class='atom-6' d='M 146.7 28.9
+L 150.2 34.6
+Q 150.5 35.1, 151.1 36.1
+Q 151.7 37.1, 151.7 37.2
+L 151.7 28.9
+L 153.1 28.9
+L 153.1 39.6
+L 151.6 39.6
+L 147.9 33.4
+Q 147.5 32.7, 147.0 31.8
+Q 146.5 31.0, 146.4 30.8
+L 146.4 39.6
+L 145.0 39.6
+L 145.0 28.9
+L 146.7 28.9
+' fill='#0000FF'/>
+<path class='atom-6' d='M 144.9 17.2
+L 146.3 17.2
+L 146.3 21.7
+L 151.8 21.7
+L 151.8 17.2
+L 153.2 17.2
+L 153.2 27.8
+L 151.8 27.8
+L 151.8 22.9
+L 146.3 22.9
+L 146.3 27.8
+L 144.9 27.8
+L 144.9 17.2
+' fill='#0000FF'/>
+<path class='atom-12' d='M 265.0 87.6
+L 268.5 93.3
+Q 268.9 93.8, 269.4 94.8
+Q 270.0 95.8, 270.0 95.9
+L 270.0 87.6
+L 271.4 87.6
+L 271.4 98.3
+L 270.0 98.3
+L 266.2 92.1
+Q 265.8 91.4, 265.3 90.6
+Q 264.9 89.7, 264.7 89.5
+L 264.7 98.3
+L 263.4 98.3
+L 263.4 87.6
+L 265.0 87.6
+' fill='#0000FF'/>
+<path class='atom-18' d='M 211.8 166.8
+L 215.3 172.5
+Q 215.6 173.0, 216.2 174.0
+Q 216.7 175.0, 216.8 175.1
+L 216.8 166.8
+L 218.2 166.8
+L 218.2 177.5
+L 216.7 177.5
+L 213.0 171.3
+Q 212.5 170.6, 212.1 169.8
+Q 211.6 168.9, 211.5 168.7
+L 211.5 177.5
+L 210.1 177.5
+L 210.1 166.8
+L 211.8 166.8
+' fill='#0000FF'/>
+<path class='atom-18' d='M 220.2 166.8
+L 221.7 166.8
+L 221.7 171.4
+L 227.1 171.4
+L 227.1 166.8
+L 228.6 166.8
+L 228.6 177.5
+L 227.1 177.5
+L 227.1 172.6
+L 221.7 172.6
+L 221.7 177.5
+L 220.2 177.5
+L 220.2 166.8
+' fill='#0000FF'/>
+<path class='atom-18' d='M 230.6 177.1
+Q 230.9 176.4, 231.5 176.1
+Q 232.1 175.7, 233.0 175.7
+Q 234.0 175.7, 234.6 176.3
+Q 235.2 176.8, 235.2 177.9
+Q 235.2 178.9, 234.5 179.9
+Q 233.7 180.9, 232.1 182.0
+L 235.4 182.0
+L 235.4 182.8
+L 230.6 182.8
+L 230.6 182.1
+Q 231.9 181.2, 232.7 180.5
+Q 233.5 179.8, 233.9 179.2
+Q 234.2 178.6, 234.2 177.9
+Q 234.2 177.2, 233.9 176.9
+Q 233.6 176.5, 233.0 176.5
+Q 232.4 176.5, 232.0 176.7
+Q 231.7 176.9, 231.4 177.5
+L 230.6 177.1
+' fill='#0000FF'/>
+</svg>
+</div><div class="val">6400 nM</div></div>
+<div class="choice"><div class="top"><span class="letter">C</span><span class="cid">30 · Table 3, Table 5</span></div><div class="struct">
+<svg version='1.1' baseProfile='full'
+              xmlns='http://www.w3.org/2000/svg'
+                      xmlns:rdkit='http://www.rdkit.org/xml'
+                      xmlns:xlink='http://www.w3.org/1999/xlink'
+                  xml:space='preserve'
+width='300px' height='200px' viewBox='0 0 300 200'>
+<!-- END OF HEADER -->
+<path class='bond-0 atom-0 atom-1' d='M 85.2,34.6 L 90.2,48.4' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-0 atom-0 atom-1' d='M 90.2,48.4 L 95.3,62.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-1 atom-1 atom-2' d='M 95.3,62.1 L 130.8,68.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-2 atom-2 atom-3' d='M 130.8,68.4 L 143.2,102.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-3 atom-3 atom-4' d='M 143.2,102.2 L 123.1,132.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-3 atom-3 atom-4' d='M 145.5,108.5 L 129.7,131.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-4 atom-4 atom-5' d='M 123.1,132.1 L 131.7,143.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-4 atom-4 atom-5' d='M 131.7,143.1 L 140.4,154.2' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-5 atom-5 atom-6' d='M 150.3,158.6 L 164.7,153.4' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-5 atom-5 atom-6' d='M 164.7,153.4 L 179.1,148.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-6 atom-6 atom-7' d='M 179.1,148.1 L 211.0,165.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-7 atom-7 atom-8' d='M 211.0,165.0 L 241.5,145.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-7 atom-7 atom-8' d='M 210.8,158.7 L 236.0,142.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-8 atom-8 atom-9' d='M 241.5,145.8 L 240.2,109.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-9 atom-9 atom-10' d='M 240.2,109.8 L 208.4,92.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-9 atom-9 atom-10' d='M 234.9,113.1 L 208.6,99.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-10 atom-10 atom-11' d='M 208.4,92.9 L 177.8,112.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-11 atom-9 atom-12' d='M 240.2,109.8 L 252.5,102.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-11 atom-9 atom-12' d='M 252.5,102.1 L 264.9,94.4' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-12 atom-4 atom-13' d='M 123.1,132.1 L 87.0,133.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-13 atom-13 atom-14' d='M 87.0,133.4 L 67.9,102.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-14 atom-14 atom-15' d='M 67.9,102.9 L 52.4,103.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-14 atom-14 atom-15' d='M 52.4,103.4 L 36.9,104.0' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-14 atom-14 atom-15' d='M 65.0,108.4 L 51.0,108.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-14 atom-14 atom-15' d='M 51.0,108.9 L 37.1,109.4' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-15 atom-15 atom-16' d='M 28.5,110.5 L 21.8,123.3' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-15 atom-15 atom-16' d='M 21.8,123.3 L 15.0,136.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-16 atom-16 atom-17' d='M 15.0,136.0 L 34.1,166.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-16 atom-16 atom-17' d='M 21.2,135.8 L 37.1,161.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-17 atom-17 atom-18' d='M 34.1,166.6 L 70.2,165.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-18 atom-11 atom-3' d='M 177.8,112.1 L 143.2,102.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-19 atom-13 atom-18' d='M 87.0,133.4 L 70.2,165.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-19 atom-13 atom-18' d='M 80.8,133.6 L 66.8,160.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-20 atom-11 atom-6' d='M 177.8,112.1 L 179.1,148.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-20 atom-11 atom-6' d='M 172.6,116.2 L 173.6,144.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 95.0,61.5 L 95.3,62.1 L 97.1,62.5' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 129.0,68.0 L 130.8,68.4 L 131.4,70.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 209.4,164.1 L 211.0,165.0 L 212.5,164.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 240.0,146.8 L 241.5,145.8 L 241.4,144.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 209.9,93.8 L 208.4,92.9 L 206.8,93.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 68.8,104.4 L 67.9,102.9 L 67.1,102.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 15.3,135.4 L 15.0,136.0 L 16.0,137.6' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 33.2,165.1 L 34.1,166.6 L 35.9,166.5' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 68.4,165.3 L 70.2,165.3 L 71.0,163.7' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path class='atom-0' d='M 63.2 23.2
+L 64.6 23.2
+L 64.6 27.5
+L 69.8 27.5
+L 69.8 23.2
+L 71.2 23.2
+L 71.2 33.4
+L 69.8 33.4
+L 69.8 28.7
+L 64.6 28.7
+L 64.6 33.4
+L 63.2 33.4
+L 63.2 23.2
+' fill='#0000FF'/>
+<path class='atom-0' d='M 73.2 33.0
+Q 73.4 32.4, 74.0 32.1
+Q 74.6 31.7, 75.4 31.7
+Q 76.5 31.7, 77.0 32.2
+Q 77.6 32.8, 77.6 33.8
+Q 77.6 34.8, 76.9 35.7
+Q 76.1 36.6, 74.6 37.7
+L 77.7 37.7
+L 77.7 38.5
+L 73.2 38.5
+L 73.2 37.9
+Q 74.4 37.0, 75.2 36.3
+Q 75.9 35.6, 76.3 35.0
+Q 76.6 34.4, 76.6 33.8
+Q 76.6 33.2, 76.3 32.8
+Q 76.0 32.5, 75.4 32.5
+Q 74.9 32.5, 74.5 32.7
+Q 74.2 32.9, 73.9 33.4
+L 73.2 33.0
+' fill='#0000FF'/>
+<path class='atom-0' d='M 80.6 23.2
+L 84.0 28.6
+Q 84.3 29.1, 84.9 30.1
+Q 85.4 31.1, 85.4 31.1
+L 85.4 23.2
+L 86.8 23.2
+L 86.8 33.4
+L 85.4 33.4
+L 81.8 27.5
+Q 81.4 26.8, 80.9 26.0
+Q 80.5 25.2, 80.4 25.0
+L 80.4 33.4
+L 79.0 33.4
+L 79.0 23.2
+L 80.6 23.2
+' fill='#0000FF'/>
+<path class='atom-5' d='M 143.0 155.4
+L 146.4 160.8
+Q 146.7 161.3, 147.2 162.3
+Q 147.8 163.2, 147.8 163.3
+L 147.8 155.4
+L 149.2 155.4
+L 149.2 165.6
+L 147.8 165.6
+L 144.2 159.7
+Q 143.7 159.0, 143.3 158.2
+Q 142.9 157.4, 142.7 157.1
+L 142.7 165.6
+L 141.4 165.6
+L 141.4 155.4
+L 143.0 155.4
+' fill='#0000FF'/>
+<path class='atom-5' d='M 141.3 166.6
+L 142.7 166.6
+L 142.7 170.9
+L 147.9 170.9
+L 147.9 166.6
+L 149.3 166.6
+L 149.3 176.8
+L 147.9 176.8
+L 147.9 172.1
+L 142.7 172.1
+L 142.7 176.8
+L 141.3 176.8
+L 141.3 166.6
+' fill='#0000FF'/>
+<path class='atom-12' d='M 266.1 90.7
+Q 266.1 88.2, 267.3 86.9
+Q 268.5 85.5, 270.7 85.5
+Q 273.0 85.5, 274.2 86.9
+Q 275.4 88.2, 275.4 90.7
+Q 275.4 93.2, 274.2 94.6
+Q 273.0 96.0, 270.7 96.0
+Q 268.5 96.0, 267.3 94.6
+Q 266.1 93.2, 266.1 90.7
+M 270.7 94.8
+Q 272.3 94.8, 273.1 93.8
+Q 274.0 92.7, 274.0 90.7
+Q 274.0 88.7, 273.1 87.7
+Q 272.3 86.7, 270.7 86.7
+Q 269.2 86.7, 268.3 87.7
+Q 267.5 88.7, 267.5 90.7
+Q 267.5 92.8, 268.3 93.8
+Q 269.2 94.8, 270.7 94.8
+' fill='#FF0000'/>
+<path class='atom-12' d='M 277.0 85.6
+L 278.4 85.6
+L 278.4 90.0
+L 283.6 90.0
+L 283.6 85.6
+L 285.0 85.6
+L 285.0 95.8
+L 283.6 95.8
+L 283.6 91.1
+L 278.4 91.1
+L 278.4 95.8
+L 277.0 95.8
+L 277.0 85.6
+' fill='#FF0000'/>
+<path class='atom-15' d='M 29.6 99.1
+L 33.0 104.5
+Q 33.3 105.0, 33.8 106.0
+Q 34.4 107.0, 34.4 107.0
+L 34.4 99.1
+L 35.7 99.1
+L 35.7 109.3
+L 34.3 109.3
+L 30.8 103.4
+Q 30.3 102.7, 29.9 101.9
+Q 29.5 101.1, 29.3 100.9
+L 29.3 109.3
+L 28.0 109.3
+L 28.0 99.1
+L 29.6 99.1
+' fill='#0000FF'/>
+</svg>
+</div><div class="val">580 nM</div></div>
+</div>
+<blockquote>Following Larock cyclization, intermediates bearing methyl or benzyl ethers were treated with BBr3 to afford the corresponding phenols (30−33, 38−45, 52−53).<cite>the paper, on compound 38</cite></blockquote>
+<details><summary>Context shown at L0 — no measured data at all — a no-data baseline</summary><div class="narr">OGG1 is the DNA glycosylase that initiates repair of 8-oxoguanine, an oxidative DNA lesion that builds up under oxidative stress. Because this lesion is linked to cancer, neurodegeneration, inflammation, aging, and other disorders, boosting OGG1 activity is of interest as a way to enhance a protective DNA-repair pathway rather than block it.
+
+This programme was seeking small-molecule activators of OGG1, specifically serotonin-derived organocatalytic switches that accelerate the enzyme’s cleavage of DNA abasic sites. In addition to potency, the series was being optimized to deliver improved pharmacokinetic properties.
+
+The measurement shown for the compounds is OGG1 AC50, reported in nM, from a biochemical assay against the purified target. In plain terms, it is the concentration needed to produce half-maximal activation of OGG1.
+
+The compounds in this question belong to a serotonin-derived ORCA series built around activators of OGG1. The options share that common scaffold, with structural variation left for the reader to inspect.
+
+No measured analogues are supplied here as prior evidence, so the question has to be reasoned from the shared scaffold and the binding information rather than from an observed SAR trend. That means the key task is to infer which structural features are most compatible with the binding environment and the activation mechanism the programme identified.
+
+A structure from this programme, PDB 9FNV, provides the binding context. It captures a member of this serotonin-derived series bound to OGG1, and the programme interpreted the activation mode as water-mediated rather than a directly Brønsted base-assisted mechanism, so features that preserve the geometry and contacts needed for that bound, water-supported arrangement are likely to matter most.</div></details>
+<details><summary>Context shown at L1_lineage — design_lineage (16 compounds)</summary><div class="narr">OGG1 is the DNA glycosylase that starts repair of 8-oxoguanine, a common oxidative DNA lesion that builds up under oxidative stress. Because this lesion is linked to cancer, neurodegeneration, inflammation, aging, and other disorders, boosting OGG1 activity is an attractive way to enhance a protective DNA-repair pathway rather than block it.
+
+This programme was seeking small-molecule activators of OGG1 in a serotonin-derived series. The aim was not only to increase potency but also to improve pharmacokinetic properties relative to earlier activators in the area.
+
+The measurement discussed here is OGG1 AC50, a purified-target potency readout reported in nM. In plain terms, it reports how much compound is needed to produce activation of OGG1 in the biochemical assay.
+
+These compounds are serotonin-derived organocatalytic OGG1 activators built on a common scaffold, with several close analogues already explored and additional members of the same scaffold held out for the question.
+
+The earlier analogues showed that this series could move from weak micromolar activity into submicromolar potency, but only within a fairly narrow structural tolerance. Compound 1 and compound 8 were both weak, whereas several later earlier analogues improved by roughly a few-fold to about an order of magnitude, and TH10785 reached 786.6999999999999 nM, showing that the scaffold could become meaningfully potent. At the same time, the spread across compounds such as 10, 13, 16, and 26 versus much weaker examples like 14, 18, 19, and 23 indicates that OGG1 activation depends on a specific fit rather than simple lipophilic growth: some changes were tolerated and helped, but others were strongly detrimental, in one case collapsing activity to 100000.0 nM. Overall, the earlier work taught that the series had real headroom but that productive binding required preserving a fairly tight set of recognition features.
+
+A structure from this programme, PDB 9FNV, provides the binding context for the series. It captures a serotonin-derived activator bound to OGG1 and supports the idea that activation depends on specific contacts in the active-site environment, with water-mediated interactions playing an important role rather than a simple direct Brønsted base mechanism.</div><div class="scroll"><table><thead><tr><th>compound</th><th>nM</th><th>from</th></tr></thead><tbody><tr><td>TH10785</td><td class='n'>786.7</td><td>Table 5</td></tr><tr><td>13</td><td class='n'>1000</td><td>Table 2</td></tr><tr><td>16</td><td class='n'>1400</td><td>Table 2</td></tr><tr><td>26</td><td class='n'>1400</td><td>Table 2</td></tr><tr><td>10</td><td class='n'>1700</td><td>Table 2</td></tr><tr><td>12</td><td class='n'>1900</td><td>Table 2</td></tr><tr><td>20</td><td class='n'>2800</td><td>Table 2</td></tr><tr><td>8</td><td class='n'>4000</td><td>Table 1</td></tr><tr><td>1</td><td class='n'>4100</td><td>Table 1</td></tr><tr><td>28</td><td class='n'>4100</td><td>Table 2</td></tr><tr><td>11</td><td class='n'>5700</td><td>Table 2</td></tr><tr><td>15</td><td class='n'>6000</td><td>Table 2</td></tr><tr><td>19</td><td class='n'>9300</td><td>Table 2</td></tr><tr><td>14</td><td class='n'>13000</td><td>Table 2</td></tr><tr><td>23</td><td class='n'>14000</td><td>Table 2</td></tr><tr><td>18</td><td class='n'>100000</td><td>Table 2</td></tr></tbody></table></div></details>
+<details class="mi"><summary>Exact model input &mdash; L0 <span class="sub">no evidence rows + no binding-pocket info &middot; 2,349 characters</span></summary><pre class="mi">OGG1 is the DNA glycosylase that initiates repair of 8-oxoguanine, an oxidative DNA lesion that builds up under oxidative stress. Because this lesion is linked to cancer, neurodegeneration, inflammation, aging, and other disorders, boosting OGG1 activity is of interest as a way to enhance a protective DNA-repair pathway rather than block it.
+
+This programme was seeking small-molecule activators of OGG1, specifically serotonin-derived organocatalytic switches that accelerate the enzyme’s cleavage of DNA abasic sites. In addition to potency, the series was being optimized to deliver improved pharmacokinetic properties.
+
+The measurement shown for the compounds is OGG1 AC50, reported in nM, from a biochemical assay against the purified target. In plain terms, it is the concentration needed to produce half-maximal activation of OGG1.
+
+The compounds in this question belong to a serotonin-derived ORCA series built around activators of OGG1. The options share that common scaffold, with structural variation left for the reader to inspect.
+
+No measured analogues are supplied here as prior evidence, so the question has to be reasoned from the shared scaffold and the binding information rather than from an observed SAR trend. That means the key task is to infer which structural features are most compatible with the binding environment and the activation mechanism the programme identified.
+
+A structure from this programme, PDB 9FNV, provides the binding context. It captures a member of this serotonin-derived series bound to OGG1, and the programme interpreted the activation mode as water-mediated rather than a directly Brønsted base-assisted mechanism, so features that preserve the geometry and contacts needed for that bound, water-supported arrangement are likely to matter most.
+
+---
+
+Rank the compounds below by measured OGG1 AC50, lowest first, reported in nM.
+
+A. 3-(2-Aminoethyl)-6-fluoro-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC(=C(C=C12)O)F)C=1C=NC=CC1
+
+B. 2-(5-Fluoro-2-(pyridin-3-yl)-1H-indol-3-yl)ethan-1-amine
+   SMILES: FC=1C=C2C(=C(NC2=CC1)C=1C=NC=CC1)CCN
+
+C. 3-(2-Aminoethyl)-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=CC1
+
+Explain your reasoning. Then, on the final line and nowhere else, rank all three in that order as `FINAL ANSWER: &lt;letter&gt; &gt; &lt;letter&gt; &gt; &lt;letter&gt;`.</pre></details>
+<details class="mi"><summary>Exact model input &mdash; L0 <span class="sub">no evidence rows + binding-pocket info (pocket digest) &middot; 3,509 characters</span></summary><pre class="mi">OGG1 is the DNA glycosylase that initiates repair of 8-oxoguanine, an oxidative DNA lesion that builds up under oxidative stress. Because this lesion is linked to cancer, neurodegeneration, inflammation, aging, and other disorders, boosting OGG1 activity is of interest as a way to enhance a protective DNA-repair pathway rather than block it.
+
+This programme was seeking small-molecule activators of OGG1, specifically serotonin-derived organocatalytic switches that accelerate the enzyme’s cleavage of DNA abasic sites. In addition to potency, the series was being optimized to deliver improved pharmacokinetic properties.
+
+The measurement shown for the compounds is OGG1 AC50, reported in nM, from a biochemical assay against the purified target. In plain terms, it is the concentration needed to produce half-maximal activation of OGG1.
+
+The compounds in this question belong to a serotonin-derived ORCA series built around activators of OGG1. The options share that common scaffold, with structural variation left for the reader to inspect.
+
+No measured analogues are supplied here as prior evidence, so the question has to be reasoned from the shared scaffold and the binding information rather than from an observed SAR trend. That means the key task is to infer which structural features are most compatible with the binding environment and the activation mechanism the programme identified.
+
+A structure from this programme, PDB 9FNV, provides the binding context. It captures a member of this serotonin-derived series bound to OGG1, and the programme interpreted the activation mode as water-mediated rather than a directly Brønsted base-assisted mechanism, so features that preserve the geometry and contacts needed for that bound, water-supported arrangement are likely to matter most.
+
+Binding-pocket contacts, derived from the structure of the complex this paper deposited (not from the paper&#x27;s text):
+
+9FNV
+Bound ligand: A1IEJ_A_401
+  IUPAC: 2-(2-pyridin-3-yl-1~{H}-indol-3-yl)ethanamine
+  SMILES: c1ccc2c(c1)c(c([nH]2)c3cccnc3)CCN
+  Fragments of the bound ligand. The F-numbers are labels used by the contact lines below; each fragment is placed by what it is attached to:
+    F1  *c1[nH]c2ccccc2c1*      attached to *c1cccnc1, *CCN
+    F2  *c1cccnc1               attached to *c1[nH]c2ccccc2c1*
+    F3  *CCN                    attached to *c1[nH]c2ccccc2c1*
+
+H-bond anchors:
+  F1 *c1[nH]c2ccccc2c1* ↔ GLY42.A backbone (H-bond)
+Hydrophobic shelf:
+  F1 *c1[nH]c2ccccc2c1* → ILE152.A side-chain, ILE155.A side-chain, PHE144.A side-chain, PHE45.A side-chain
+  F2 *c1cccnc1 → ALA316.A side-chain, GLN43.A side-chain, MET257.A side-chain, PHE319.A side-chain
+Salt bridges / π-stacking / cation-π:
+  F1 *c1[nH]c2ccccc2c1* ↔ PHE45.A (π-stacking)
+  F1 *c1[nH]c2ccccc2c1* ↔ PHE144.A (π-stacking)
+  F2 *c1cccnc1 ↔ PHE319.A (π-stacking)
+Cofactors / metals: none
+Growth vectors:
+  Partially exposed: F1 *c1[nH]c2ccccc2c1*
+  Buried: F2 *c1cccnc1, F3 *CCN
+
+---
+
+Rank the compounds below by measured OGG1 AC50, lowest first, reported in nM.
+
+A. 3-(2-Aminoethyl)-6-fluoro-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC(=C(C=C12)O)F)C=1C=NC=CC1
+
+B. 2-(5-Fluoro-2-(pyridin-3-yl)-1H-indol-3-yl)ethan-1-amine
+   SMILES: FC=1C=C2C(=C(NC2=CC1)C=1C=NC=CC1)CCN
+
+C. 3-(2-Aminoethyl)-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=CC1
+
+Explain your reasoning. Then, on the final line and nowhere else, rank all three in that order as `FINAL ANSWER: &lt;letter&gt; &gt; &lt;letter&gt; &gt; &lt;letter&gt;`.</pre></details>
+<details class="mi"><summary>Exact model input &mdash; L1_lineage / linked <span class="sub">evidence rows carry each compound&#x27;s structure + no binding-pocket info &middot; 3,888 characters</span></summary><pre class="mi">OGG1 is the DNA glycosylase that starts repair of 8-oxoguanine, a common oxidative DNA lesion that builds up under oxidative stress. Because this lesion is linked to cancer, neurodegeneration, inflammation, aging, and other disorders, boosting OGG1 activity is an attractive way to enhance a protective DNA-repair pathway rather than block it.
+
+This programme was seeking small-molecule activators of OGG1 in a serotonin-derived series. The aim was not only to increase potency but also to improve pharmacokinetic properties relative to earlier activators in the area.
+
+The measurement discussed here is OGG1 AC50, a purified-target potency readout reported in nM. In plain terms, it reports how much compound is needed to produce activation of OGG1 in the biochemical assay.
+
+These compounds are serotonin-derived organocatalytic OGG1 activators built on a common scaffold, with several close analogues already explored and additional members of the same scaffold held out for the question.
+
+The earlier analogues showed that this series could move from weak micromolar activity into submicromolar potency, but only within a fairly narrow structural tolerance. Compound 1 and compound 8 were both weak, whereas several later earlier analogues improved by roughly a few-fold to about an order of magnitude, and TH10785 reached 786.6999999999999 nM, showing that the scaffold could become meaningfully potent. At the same time, the spread across compounds such as 10, 13, 16, and 26 versus much weaker examples like 14, 18, 19, and 23 indicates that OGG1 activation depends on a specific fit rather than simple lipophilic growth: some changes were tolerated and helped, but others were strongly detrimental, in one case collapsing activity to 100000.0 nM. Overall, the earlier work taught that the series had real headroom but that productive binding required preserving a fairly tight set of recognition features.
+
+A structure from this programme, PDB 9FNV, provides the binding context for the series. It captures a serotonin-derived activator bound to OGG1 and supports the idea that activation depends on specific contacts in the active-site environment, with water-mediated interactions playing an important role rather than a simple direct Brønsted base mechanism.
+
+Results already in hand when these compounds were designed, with the structures they were measured on:
+
+TH10785. (structure not verified)
+    786.7 nM
+13. (structure not verified)
+    1000 nM
+16. (structure not verified)
+    1400 nM
+26. 5-(1H-Indol-2-yl)-1H-pyrrolo[2,3-b]pyridine
+    SMILES: N1C(=CC2=CC=CC=C12)C=1C=C2C(=NC1)NC=C2
+    1400 nM
+10. 2-(Pyridin-3-yl)-1H-indole
+    SMILES: N1=CC(=CC=C1)C=1NC2=CC=CC=C2C1
+    1700 nM
+12. (structure not verified)
+    1900 nM
+20. (structure not verified)
+    2800 nM
+8. 5-Hydroxy-2-phenyltryptamine
+    SMILES: OC1=CC=C2NC(=C(CCN)C2=C1)C1=CC=CC=C1
+    4000 nM
+1. (structure not verified)
+    4100 nM
+28. 3-(Benzofuran-2-yl)pyridine
+    SMILES: O1C(=CC2=C1C=CC=C2)C=2C=NC=CC2
+    4100 nM
+11. (structure not verified)
+    5700 nM
+15. 2-(Pyridin-3-yl)-1H-indol-5-ol
+    SMILES: N1=CC(=CC=C1)C=1NC2=CC=C(C=C2C1)O
+    6000 nM
+19. (structure not verified)
+    9300 nM
+14. (structure not verified)
+    13000 nM
+23. (structure not verified)
+    14000 nM
+18. (structure not verified)
+    &gt; 100000 nM — a limit, not an exact value
+
+---
+
+Rank the compounds below by measured OGG1 AC50, lowest first, reported in nM.
+
+A. 3-(2-Aminoethyl)-6-fluoro-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC(=C(C=C12)O)F)C=1C=NC=CC1
+
+B. 2-(5-Fluoro-2-(pyridin-3-yl)-1H-indol-3-yl)ethan-1-amine
+   SMILES: FC=1C=C2C(=C(NC2=CC1)C=1C=NC=CC1)CCN
+
+C. 3-(2-Aminoethyl)-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=CC1
+
+Explain your reasoning. Then, on the final line and nowhere else, rank all three in that order as `FINAL ANSWER: &lt;letter&gt; &gt; &lt;letter&gt; &gt; &lt;letter&gt;`.</pre></details>
+<details class="mi"><summary>Exact model input &mdash; L1_lineage / linked <span class="sub">evidence rows carry each compound&#x27;s structure + binding-pocket info (pocket digest) &middot; 5,048 characters</span></summary><pre class="mi">OGG1 is the DNA glycosylase that starts repair of 8-oxoguanine, a common oxidative DNA lesion that builds up under oxidative stress. Because this lesion is linked to cancer, neurodegeneration, inflammation, aging, and other disorders, boosting OGG1 activity is an attractive way to enhance a protective DNA-repair pathway rather than block it.
+
+This programme was seeking small-molecule activators of OGG1 in a serotonin-derived series. The aim was not only to increase potency but also to improve pharmacokinetic properties relative to earlier activators in the area.
+
+The measurement discussed here is OGG1 AC50, a purified-target potency readout reported in nM. In plain terms, it reports how much compound is needed to produce activation of OGG1 in the biochemical assay.
+
+These compounds are serotonin-derived organocatalytic OGG1 activators built on a common scaffold, with several close analogues already explored and additional members of the same scaffold held out for the question.
+
+The earlier analogues showed that this series could move from weak micromolar activity into submicromolar potency, but only within a fairly narrow structural tolerance. Compound 1 and compound 8 were both weak, whereas several later earlier analogues improved by roughly a few-fold to about an order of magnitude, and TH10785 reached 786.6999999999999 nM, showing that the scaffold could become meaningfully potent. At the same time, the spread across compounds such as 10, 13, 16, and 26 versus much weaker examples like 14, 18, 19, and 23 indicates that OGG1 activation depends on a specific fit rather than simple lipophilic growth: some changes were tolerated and helped, but others were strongly detrimental, in one case collapsing activity to 100000.0 nM. Overall, the earlier work taught that the series had real headroom but that productive binding required preserving a fairly tight set of recognition features.
+
+A structure from this programme, PDB 9FNV, provides the binding context for the series. It captures a serotonin-derived activator bound to OGG1 and supports the idea that activation depends on specific contacts in the active-site environment, with water-mediated interactions playing an important role rather than a simple direct Brønsted base mechanism.
+
+Binding-pocket contacts, derived from the structure of the complex this paper deposited (not from the paper&#x27;s text):
+
+9FNV
+Bound ligand: A1IEJ_A_401
+  IUPAC: 2-(2-pyridin-3-yl-1~{H}-indol-3-yl)ethanamine
+  SMILES: c1ccc2c(c1)c(c([nH]2)c3cccnc3)CCN
+  Fragments of the bound ligand. The F-numbers are labels used by the contact lines below; each fragment is placed by what it is attached to:
+    F1  *c1[nH]c2ccccc2c1*      attached to *c1cccnc1, *CCN
+    F2  *c1cccnc1               attached to *c1[nH]c2ccccc2c1*
+    F3  *CCN                    attached to *c1[nH]c2ccccc2c1*
+
+H-bond anchors:
+  F1 *c1[nH]c2ccccc2c1* ↔ GLY42.A backbone (H-bond)
+Hydrophobic shelf:
+  F1 *c1[nH]c2ccccc2c1* → ILE152.A side-chain, ILE155.A side-chain, PHE144.A side-chain, PHE45.A side-chain
+  F2 *c1cccnc1 → ALA316.A side-chain, GLN43.A side-chain, MET257.A side-chain, PHE319.A side-chain
+Salt bridges / π-stacking / cation-π:
+  F1 *c1[nH]c2ccccc2c1* ↔ PHE45.A (π-stacking)
+  F1 *c1[nH]c2ccccc2c1* ↔ PHE144.A (π-stacking)
+  F2 *c1cccnc1 ↔ PHE319.A (π-stacking)
+Cofactors / metals: none
+Growth vectors:
+  Partially exposed: F1 *c1[nH]c2ccccc2c1*
+  Buried: F2 *c1cccnc1, F3 *CCN
+
+Results already in hand when these compounds were designed, with the structures they were measured on:
+
+TH10785. (structure not verified)
+    786.7 nM
+13. (structure not verified)
+    1000 nM
+16. (structure not verified)
+    1400 nM
+26. 5-(1H-Indol-2-yl)-1H-pyrrolo[2,3-b]pyridine
+    SMILES: N1C(=CC2=CC=CC=C12)C=1C=C2C(=NC1)NC=C2
+    1400 nM
+10. 2-(Pyridin-3-yl)-1H-indole
+    SMILES: N1=CC(=CC=C1)C=1NC2=CC=CC=C2C1
+    1700 nM
+12. (structure not verified)
+    1900 nM
+20. (structure not verified)
+    2800 nM
+8. 5-Hydroxy-2-phenyltryptamine
+    SMILES: OC1=CC=C2NC(=C(CCN)C2=C1)C1=CC=CC=C1
+    4000 nM
+1. (structure not verified)
+    4100 nM
+28. 3-(Benzofuran-2-yl)pyridine
+    SMILES: O1C(=CC2=C1C=CC=C2)C=2C=NC=CC2
+    4100 nM
+11. (structure not verified)
+    5700 nM
+15. 2-(Pyridin-3-yl)-1H-indol-5-ol
+    SMILES: N1=CC(=CC=C1)C=1NC2=CC=C(C=C2C1)O
+    6000 nM
+19. (structure not verified)
+    9300 nM
+14. (structure not verified)
+    13000 nM
+23. (structure not verified)
+    14000 nM
+18. (structure not verified)
+    &gt; 100000 nM — a limit, not an exact value
+
+---
+
+Rank the compounds below by measured OGG1 AC50, lowest first, reported in nM.
+
+A. 3-(2-Aminoethyl)-6-fluoro-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC(=C(C=C12)O)F)C=1C=NC=CC1
+
+B. 2-(5-Fluoro-2-(pyridin-3-yl)-1H-indol-3-yl)ethan-1-amine
+   SMILES: FC=1C=C2C(=C(NC2=CC1)C=1C=NC=CC1)CCN
+
+C. 3-(2-Aminoethyl)-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=CC1
+
+Explain your reasoning. Then, on the final line and nowhere else, rank all three in that order as `FINAL ANSWER: &lt;letter&gt; &gt; &lt;letter&gt; &gt; &lt;letter&gt;`.</pre></details>
+<details class="mi"><summary>Exact model input &mdash; L1_lineage / unlinked <span class="sub">evidence rows carry compound labels only + no binding-pocket info &middot; 3,230 characters</span></summary><pre class="mi">OGG1 is the DNA glycosylase that starts repair of 8-oxoguanine, a common oxidative DNA lesion that builds up under oxidative stress. Because this lesion is linked to cancer, neurodegeneration, inflammation, aging, and other disorders, boosting OGG1 activity is an attractive way to enhance a protective DNA-repair pathway rather than block it.
+
+This programme was seeking small-molecule activators of OGG1 in a serotonin-derived series. The aim was not only to increase potency but also to improve pharmacokinetic properties relative to earlier activators in the area.
+
+The measurement discussed here is OGG1 AC50, a purified-target potency readout reported in nM. In plain terms, it reports how much compound is needed to produce activation of OGG1 in the biochemical assay.
+
+These compounds are serotonin-derived organocatalytic OGG1 activators built on a common scaffold, with several close analogues already explored and additional members of the same scaffold held out for the question.
+
+The earlier analogues showed that this series could move from weak micromolar activity into submicromolar potency, but only within a fairly narrow structural tolerance. Compound 1 and compound 8 were both weak, whereas several later earlier analogues improved by roughly a few-fold to about an order of magnitude, and TH10785 reached 786.6999999999999 nM, showing that the scaffold could become meaningfully potent. At the same time, the spread across compounds such as 10, 13, 16, and 26 versus much weaker examples like 14, 18, 19, and 23 indicates that OGG1 activation depends on a specific fit rather than simple lipophilic growth: some changes were tolerated and helped, but others were strongly detrimental, in one case collapsing activity to 100000.0 nM. Overall, the earlier work taught that the series had real headroom but that productive binding required preserving a fairly tight set of recognition features.
+
+A structure from this programme, PDB 9FNV, provides the binding context for the series. It captures a serotonin-derived activator bound to OGG1 and supports the idea that activation depends on specific contacts in the active-site environment, with water-mediated interactions playing an important role rather than a simple direct Brønsted base mechanism.
+
+Measured values for the analogues described above:
+
+| compound | measured value |
+| --- | --- |
+| TH10785 | 786.7 nM |
+| 13 | 1000 nM |
+| 16 | 1400 nM |
+| 26 | 1400 nM |
+| 10 | 1700 nM |
+| 12 | 1900 nM |
+| 20 | 2800 nM |
+| 8 | 4000 nM |
+| 1 | 4100 nM |
+| 28 | 4100 nM |
+| 11 | 5700 nM |
+| 15 | 6000 nM |
+| 19 | 9300 nM |
+| 14 | 13000 nM |
+| 23 | 14000 nM |
+| 18 | &gt; 100000 nM — a limit, not an exact value |
+
+---
+
+Rank the compounds below by measured OGG1 AC50, lowest first, reported in nM.
+
+A. 3-(2-Aminoethyl)-6-fluoro-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC(=C(C=C12)O)F)C=1C=NC=CC1
+
+B. 2-(5-Fluoro-2-(pyridin-3-yl)-1H-indol-3-yl)ethan-1-amine
+   SMILES: FC=1C=C2C(=C(NC2=CC1)C=1C=NC=CC1)CCN
+
+C. 3-(2-Aminoethyl)-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=CC1
+
+Explain your reasoning. Then, on the final line and nowhere else, rank all three in that order as `FINAL ANSWER: &lt;letter&gt; &gt; &lt;letter&gt; &gt; &lt;letter&gt;`.</pre></details>
+<details class="mi"><summary>Exact model input &mdash; L1_lineage / unlinked <span class="sub">evidence rows carry compound labels only + binding-pocket info (pocket digest) &middot; 4,390 characters</span></summary><pre class="mi">OGG1 is the DNA glycosylase that starts repair of 8-oxoguanine, a common oxidative DNA lesion that builds up under oxidative stress. Because this lesion is linked to cancer, neurodegeneration, inflammation, aging, and other disorders, boosting OGG1 activity is an attractive way to enhance a protective DNA-repair pathway rather than block it.
+
+This programme was seeking small-molecule activators of OGG1 in a serotonin-derived series. The aim was not only to increase potency but also to improve pharmacokinetic properties relative to earlier activators in the area.
+
+The measurement discussed here is OGG1 AC50, a purified-target potency readout reported in nM. In plain terms, it reports how much compound is needed to produce activation of OGG1 in the biochemical assay.
+
+These compounds are serotonin-derived organocatalytic OGG1 activators built on a common scaffold, with several close analogues already explored and additional members of the same scaffold held out for the question.
+
+The earlier analogues showed that this series could move from weak micromolar activity into submicromolar potency, but only within a fairly narrow structural tolerance. Compound 1 and compound 8 were both weak, whereas several later earlier analogues improved by roughly a few-fold to about an order of magnitude, and TH10785 reached 786.6999999999999 nM, showing that the scaffold could become meaningfully potent. At the same time, the spread across compounds such as 10, 13, 16, and 26 versus much weaker examples like 14, 18, 19, and 23 indicates that OGG1 activation depends on a specific fit rather than simple lipophilic growth: some changes were tolerated and helped, but others were strongly detrimental, in one case collapsing activity to 100000.0 nM. Overall, the earlier work taught that the series had real headroom but that productive binding required preserving a fairly tight set of recognition features.
+
+A structure from this programme, PDB 9FNV, provides the binding context for the series. It captures a serotonin-derived activator bound to OGG1 and supports the idea that activation depends on specific contacts in the active-site environment, with water-mediated interactions playing an important role rather than a simple direct Brønsted base mechanism.
+
+Binding-pocket contacts, derived from the structure of the complex this paper deposited (not from the paper&#x27;s text):
+
+9FNV
+Bound ligand: A1IEJ_A_401
+  IUPAC: 2-(2-pyridin-3-yl-1~{H}-indol-3-yl)ethanamine
+  SMILES: c1ccc2c(c1)c(c([nH]2)c3cccnc3)CCN
+  Fragments of the bound ligand. The F-numbers are labels used by the contact lines below; each fragment is placed by what it is attached to:
+    F1  *c1[nH]c2ccccc2c1*      attached to *c1cccnc1, *CCN
+    F2  *c1cccnc1               attached to *c1[nH]c2ccccc2c1*
+    F3  *CCN                    attached to *c1[nH]c2ccccc2c1*
+
+H-bond anchors:
+  F1 *c1[nH]c2ccccc2c1* ↔ GLY42.A backbone (H-bond)
+Hydrophobic shelf:
+  F1 *c1[nH]c2ccccc2c1* → ILE152.A side-chain, ILE155.A side-chain, PHE144.A side-chain, PHE45.A side-chain
+  F2 *c1cccnc1 → ALA316.A side-chain, GLN43.A side-chain, MET257.A side-chain, PHE319.A side-chain
+Salt bridges / π-stacking / cation-π:
+  F1 *c1[nH]c2ccccc2c1* ↔ PHE45.A (π-stacking)
+  F1 *c1[nH]c2ccccc2c1* ↔ PHE144.A (π-stacking)
+  F2 *c1cccnc1 ↔ PHE319.A (π-stacking)
+Cofactors / metals: none
+Growth vectors:
+  Partially exposed: F1 *c1[nH]c2ccccc2c1*
+  Buried: F2 *c1cccnc1, F3 *CCN
+
+Measured values for the analogues described above:
+
+| compound | measured value |
+| --- | --- |
+| TH10785 | 786.7 nM |
+| 13 | 1000 nM |
+| 16 | 1400 nM |
+| 26 | 1400 nM |
+| 10 | 1700 nM |
+| 12 | 1900 nM |
+| 20 | 2800 nM |
+| 8 | 4000 nM |
+| 1 | 4100 nM |
+| 28 | 4100 nM |
+| 11 | 5700 nM |
+| 15 | 6000 nM |
+| 19 | 9300 nM |
+| 14 | 13000 nM |
+| 23 | 14000 nM |
+| 18 | &gt; 100000 nM — a limit, not an exact value |
+
+---
+
+Rank the compounds below by measured OGG1 AC50, lowest first, reported in nM.
+
+A. 3-(2-Aminoethyl)-6-fluoro-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC(=C(C=C12)O)F)C=1C=NC=CC1
+
+B. 2-(5-Fluoro-2-(pyridin-3-yl)-1H-indol-3-yl)ethan-1-amine
+   SMILES: FC=1C=C2C(=C(NC2=CC1)C=1C=NC=CC1)CCN
+
+C. 3-(2-Aminoethyl)-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=CC1
+
+Explain your reasoning. Then, on the final line and nowhere else, rank all three in that order as `FINAL ANSWER: &lt;letter&gt; &gt; &lt;letter&gt; &gt; &lt;letter&gt;`.</pre></details>
+</div>
+<div class="q">
+<div class="qhead"><span class="qid">f81d619c47</span><span class="qid">potency_target</span><span class="qid">OGG1 AC50</span><span class="qid">levels: L0, L0, L1_lineage, L1_lineage, L1_lineage, L1_lineage</span></div>
+<p class="ask">Rank the compounds below by measured OGG1 AC50, lowest first, reported in nM.</p>
+<p class="prov">choices from <b>Table 4</b> · gaps 40 → 740 (18.5×) → 8700 (11.8×) nM</p>
+<div class="grid">
+<div class="choice"><div class="top"><span class="letter">A</span><span class="cid">47 · Table 4</span></div><div class="struct">
+<svg version='1.1' baseProfile='full'
+              xmlns='http://www.w3.org/2000/svg'
+                      xmlns:rdkit='http://www.rdkit.org/xml'
+                      xmlns:xlink='http://www.w3.org/1999/xlink'
+                  xml:space='preserve'
+width='300px' height='200px' viewBox='0 0 300 200'>
+<!-- END OF HEADER -->
+<path class='bond-0 atom-0 atom-1' d='M 85.3,34.8 L 90.3,48.5' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-0 atom-0 atom-1' d='M 90.3,48.5 L 95.3,62.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-1 atom-1 atom-2' d='M 95.3,62.2 L 130.8,68.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-2 atom-2 atom-3' d='M 130.8,68.4 L 143.2,102.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-3 atom-3 atom-4' d='M 143.2,102.2 L 123.1,132.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-3 atom-3 atom-4' d='M 145.5,108.5 L 129.7,131.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-4 atom-4 atom-5' d='M 123.1,132.1 L 131.7,143.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-4 atom-4 atom-5' d='M 131.7,143.2 L 140.4,154.2' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-5 atom-5 atom-6' d='M 150.3,158.7 L 164.7,153.4' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-5 atom-5 atom-6' d='M 164.7,153.4 L 179.1,148.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-6 atom-6 atom-7' d='M 179.1,148.1 L 211.0,165.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-7 atom-7 atom-8' d='M 211.0,165.0 L 241.5,145.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-7 atom-7 atom-8' d='M 210.8,158.8 L 236.0,142.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-8 atom-8 atom-9' d='M 241.5,145.9 L 240.2,109.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-9 atom-9 atom-10' d='M 240.2,109.8 L 208.4,93.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-9 atom-9 atom-10' d='M 234.9,113.2 L 208.6,99.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-10 atom-10 atom-11' d='M 208.4,93.0 L 177.8,112.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-11 atom-9 atom-12' d='M 240.2,109.8 L 252.5,102.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-11 atom-9 atom-12' d='M 252.5,102.1 L 264.9,94.4' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-12 atom-4 atom-13' d='M 123.1,132.1 L 87.0,133.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-13 atom-13 atom-14' d='M 87.0,133.4 L 67.9,102.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-14 atom-14 atom-15' d='M 67.9,102.9 L 52.4,103.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-14 atom-14 atom-15' d='M 52.4,103.5 L 36.9,104.0' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-14 atom-14 atom-15' d='M 65.0,108.4 L 51.0,108.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-14 atom-14 atom-15' d='M 51.0,108.9 L 37.1,109.4' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-15 atom-15 atom-16' d='M 28.5,110.5 L 21.8,123.3' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-15 atom-15 atom-16' d='M 21.8,123.3 L 15.0,136.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-16 atom-16 atom-17' d='M 15.0,136.1 L 34.1,166.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-16 atom-16 atom-17' d='M 21.2,135.8 L 37.1,161.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-17 atom-17 atom-18' d='M 34.1,166.6 L 70.2,165.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-18 atom-11 atom-3' d='M 177.8,112.1 L 143.2,102.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-19 atom-13 atom-18' d='M 87.0,133.4 L 70.2,165.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-19 atom-13 atom-18' d='M 80.8,133.7 L 66.8,160.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-20 atom-11 atom-6' d='M 177.8,112.1 L 179.1,148.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-20 atom-11 atom-6' d='M 172.6,116.2 L 173.6,144.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 95.0,61.5 L 95.3,62.2 L 97.1,62.5' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 129.0,68.1 L 130.8,68.4 L 131.4,70.1' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 209.4,164.2 L 211.0,165.0 L 212.5,164.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 240.0,146.8 L 241.5,145.9 L 241.4,144.1' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 209.9,93.8 L 208.4,93.0 L 206.8,93.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 68.8,104.4 L 67.9,102.9 L 67.1,102.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 15.3,135.4 L 15.0,136.1 L 16.0,137.6' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 33.2,165.1 L 34.1,166.6 L 35.9,166.5' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 68.4,165.4 L 70.2,165.3 L 71.0,163.7' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path class='atom-0' d='M 68.1 23.3
+L 69.5 23.3
+L 69.5 27.6
+L 74.7 27.6
+L 74.7 23.3
+L 76.1 23.3
+L 76.1 33.5
+L 74.7 33.5
+L 74.7 28.8
+L 69.5 28.8
+L 69.5 33.5
+L 68.1 33.5
+L 68.1 23.3
+' fill='#FF0000'/>
+<path class='atom-0' d='M 78.2 28.4
+Q 78.2 25.9, 79.4 24.5
+Q 80.6 23.2, 82.9 23.2
+Q 85.2 23.2, 86.4 24.5
+Q 87.6 25.9, 87.6 28.4
+Q 87.6 30.8, 86.4 32.2
+Q 85.1 33.6, 82.9 33.6
+Q 80.7 33.6, 79.4 32.2
+Q 78.2 30.8, 78.2 28.4
+M 82.9 32.5
+Q 84.5 32.5, 85.3 31.5
+Q 86.1 30.4, 86.1 28.4
+Q 86.1 26.3, 85.3 25.3
+Q 84.5 24.3, 82.9 24.3
+Q 81.3 24.3, 80.5 25.3
+Q 79.7 26.3, 79.7 28.4
+Q 79.7 30.4, 80.5 31.5
+Q 81.3 32.5, 82.9 32.5
+' fill='#FF0000'/>
+<path class='atom-5' d='M 143.0 155.4
+L 146.4 160.8
+Q 146.7 161.3, 147.2 162.3
+Q 147.8 163.3, 147.8 163.3
+L 147.8 155.4
+L 149.2 155.4
+L 149.2 165.6
+L 147.8 165.6
+L 144.2 159.7
+Q 143.7 159.0, 143.3 158.2
+Q 142.9 157.4, 142.7 157.2
+L 142.7 165.6
+L 141.4 165.6
+L 141.4 155.4
+L 143.0 155.4
+' fill='#0000FF'/>
+<path class='atom-5' d='M 141.3 166.6
+L 142.7 166.6
+L 142.7 171.0
+L 147.9 171.0
+L 147.9 166.6
+L 149.3 166.6
+L 149.3 176.8
+L 147.9 176.8
+L 147.9 172.1
+L 142.7 172.1
+L 142.7 176.8
+L 141.3 176.8
+L 141.3 166.6
+' fill='#0000FF'/>
+<path class='atom-12' d='M 266.1 90.7
+Q 266.1 88.3, 267.3 86.9
+Q 268.5 85.5, 270.7 85.5
+Q 273.0 85.5, 274.2 86.9
+Q 275.4 88.3, 275.4 90.7
+Q 275.4 93.2, 274.2 94.6
+Q 273.0 96.0, 270.7 96.0
+Q 268.5 96.0, 267.3 94.6
+Q 266.1 93.2, 266.1 90.7
+M 270.7 94.9
+Q 272.3 94.9, 273.1 93.8
+Q 274.0 92.8, 274.0 90.7
+Q 274.0 88.7, 273.1 87.7
+Q 272.3 86.7, 270.7 86.7
+Q 269.2 86.7, 268.3 87.7
+Q 267.5 88.7, 267.5 90.7
+Q 267.5 92.8, 268.3 93.8
+Q 269.2 94.9, 270.7 94.9
+' fill='#FF0000'/>
+<path class='atom-12' d='M 277.0 85.7
+L 278.4 85.7
+L 278.4 90.0
+L 283.6 90.0
+L 283.6 85.7
+L 285.0 85.7
+L 285.0 95.9
+L 283.6 95.9
+L 283.6 91.1
+L 278.4 91.1
+L 278.4 95.9
+L 277.0 95.9
+L 277.0 85.7
+' fill='#FF0000'/>
+<path class='atom-15' d='M 29.6 99.1
+L 33.0 104.5
+Q 33.3 105.1, 33.8 106.0
+Q 34.4 107.0, 34.4 107.0
+L 34.4 99.1
+L 35.7 99.1
+L 35.7 109.3
+L 34.3 109.3
+L 30.8 103.4
+Q 30.3 102.7, 29.9 101.9
+Q 29.5 101.1, 29.3 100.9
+L 29.3 109.3
+L 28.0 109.3
+L 28.0 99.1
+L 29.6 99.1
+' fill='#0000FF'/>
+</svg>
+</div><div class="val">8700 nM</div></div>
+<div class="choice is-gold"><div class="top"><span class="letter">B</span><span class="cid">38 · Table 4</span></div><div class="struct">
+<svg version='1.1' baseProfile='full'
+              xmlns='http://www.w3.org/2000/svg'
+                      xmlns:rdkit='http://www.rdkit.org/xml'
+                      xmlns:xlink='http://www.w3.org/1999/xlink'
+                  xml:space='preserve'
+width='300px' height='200px' viewBox='0 0 300 200'>
+<!-- END OF HEADER -->
+<path class='bond-0 atom-0 atom-1' d='M 79.6,35.9 L 85.6,49.4' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-0 atom-0 atom-1' d='M 85.6,49.4 L 91.5,62.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-1 atom-1 atom-2' d='M 91.5,62.9 L 127.7,67.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-2 atom-2 atom-3' d='M 127.7,67.0 L 142.4,100.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-3 atom-3 atom-4' d='M 142.4,100.4 L 123.9,131.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-3 atom-3 atom-4' d='M 145.1,106.6 L 130.7,131.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-4 atom-4 atom-5' d='M 123.9,131.9 L 133.5,142.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-4 atom-4 atom-5' d='M 133.5,142.6 L 143.1,153.4' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-5 atom-5 atom-6' d='M 153.3,156.9 L 167.5,150.7' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-5 atom-5 atom-6' d='M 167.5,150.7 L 181.6,144.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-6 atom-6 atom-7' d='M 181.6,144.5 L 214.8,159.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-7 atom-7 atom-8' d='M 214.8,159.6 L 244.5,138.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-7 atom-7 atom-8' d='M 214.2,153.3 L 238.7,135.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-8 atom-8 atom-9' d='M 244.5,138.3 L 240.9,102.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-9 atom-9 atom-10' d='M 240.9,102.0 L 207.7,86.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-9 atom-9 atom-10' d='M 235.8,105.7 L 208.3,93.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-10 atom-10 atom-11' d='M 207.7,86.9 L 178.0,108.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-11 atom-9 atom-12' d='M 240.9,102.0 L 252.8,93.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-11 atom-9 atom-12' d='M 252.8,93.5 L 264.6,85.0' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-12 atom-8 atom-13' d='M 244.5,138.3 L 259.0,144.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-12 atom-8 atom-13' d='M 259.0,144.8 L 273.5,151.4' style='fill:none;fill-rule:evenodd;stroke:#33CCCC;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-13 atom-4 atom-14' d='M 123.9,131.9 L 87.6,135.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-14 atom-14 atom-15' d='M 87.6,135.5 L 66.4,105.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-15 atom-15 atom-16' d='M 66.4,105.8 L 50.8,107.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-15 atom-15 atom-16' d='M 50.8,107.3 L 35.2,108.9' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-15 atom-15 atom-16' d='M 63.8,111.6 L 49.7,113.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-15 atom-15 atom-16' d='M 49.7,113.0 L 35.7,114.3' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-16 atom-16 atom-17' d='M 27.2,115.8 L 21.1,129.2' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-16 atom-16 atom-17' d='M 21.1,129.2 L 15.0,142.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-17 atom-17 atom-18' d='M 15.0,142.6 L 36.3,172.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-17 atom-17 atom-18' d='M 21.3,142.0 L 38.9,166.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-18 atom-18 atom-19' d='M 36.3,172.3 L 72.6,168.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-19 atom-11 atom-3' d='M 178.0,108.2 L 142.4,100.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-20 atom-14 atom-19' d='M 87.6,135.5 L 72.6,168.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-20 atom-14 atom-19' d='M 81.3,136.1 L 68.9,163.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-21 atom-11 atom-6' d='M 178.0,108.2 L 181.6,144.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-21 atom-11 atom-6' d='M 173.0,112.7 L 175.8,141.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 91.2,62.2 L 91.5,62.9 L 93.3,63.1' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 125.9,66.8 L 127.7,67.0 L 128.5,68.6' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 213.2,158.8 L 214.8,159.6 L 216.3,158.5' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 209.3,87.7 L 207.7,86.9 L 206.2,88.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 67.4,107.3 L 66.4,105.8 L 65.6,105.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 15.3,142.0 L 15.0,142.6 L 16.1,144.1' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 35.2,170.8 L 36.3,172.3 L 38.1,172.1' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 70.8,168.9 L 72.6,168.7 L 73.3,167.0' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path class='atom-0' d='M 56.9 24.3
+L 58.3 24.3
+L 58.3 28.7
+L 63.6 28.7
+L 63.6 24.3
+L 65.0 24.3
+L 65.0 34.7
+L 63.6 34.7
+L 63.6 29.9
+L 58.3 29.9
+L 58.3 34.7
+L 56.9 34.7
+L 56.9 24.3
+' fill='#0000FF'/>
+<path class='atom-0' d='M 67.0 34.3
+Q 67.3 33.7, 67.9 33.3
+Q 68.5 32.9, 69.3 32.9
+Q 70.3 32.9, 70.9 33.5
+Q 71.5 34.0, 71.5 35.0
+Q 71.5 36.1, 70.7 37.0
+Q 70.0 37.9, 68.4 39.1
+L 71.6 39.1
+L 71.6 39.8
+L 67.0 39.8
+L 67.0 39.2
+Q 68.3 38.3, 69.0 37.6
+Q 69.8 36.9, 70.1 36.3
+Q 70.5 35.7, 70.5 35.1
+Q 70.5 34.4, 70.2 34.1
+Q 69.8 33.7, 69.3 33.7
+Q 68.7 33.7, 68.4 33.9
+Q 68.0 34.1, 67.7 34.6
+L 67.0 34.3
+' fill='#0000FF'/>
+<path class='atom-0' d='M 74.6 24.3
+L 77.9 29.8
+Q 78.3 30.3, 78.8 31.3
+Q 79.4 32.3, 79.4 32.4
+L 79.4 24.3
+L 80.8 24.3
+L 80.8 34.7
+L 79.3 34.7
+L 75.7 28.7
+Q 75.3 28.0, 74.8 27.2
+Q 74.4 26.4, 74.3 26.1
+L 74.3 34.7
+L 72.9 34.7
+L 72.9 24.3
+L 74.6 24.3
+' fill='#0000FF'/>
+<path class='atom-5' d='M 145.9 154.0
+L 149.3 159.4
+Q 149.6 160.0, 150.2 161.0
+Q 150.7 161.9, 150.7 162.0
+L 150.7 154.0
+L 152.1 154.0
+L 152.1 164.3
+L 150.7 164.3
+L 147.1 158.3
+Q 146.6 157.6, 146.2 156.8
+Q 145.7 156.0, 145.6 155.8
+L 145.6 164.3
+L 144.3 164.3
+L 144.3 154.0
+L 145.9 154.0
+' fill='#0000FF'/>
+<path class='atom-5' d='M 144.1 165.3
+L 145.5 165.3
+L 145.5 169.7
+L 150.8 169.7
+L 150.8 165.3
+L 152.2 165.3
+L 152.2 175.7
+L 150.8 175.7
+L 150.8 170.9
+L 145.5 170.9
+L 145.5 175.7
+L 144.1 175.7
+L 144.1 165.3
+' fill='#0000FF'/>
+<path class='atom-12' d='M 265.8 80.7
+Q 265.8 78.3, 267.0 76.9
+Q 268.3 75.5, 270.6 75.5
+Q 272.9 75.5, 274.1 76.9
+Q 275.3 78.3, 275.3 80.7
+Q 275.3 83.3, 274.1 84.7
+Q 272.8 86.1, 270.6 86.1
+Q 268.3 86.1, 267.0 84.7
+Q 265.8 83.3, 265.8 80.7
+M 270.6 84.9
+Q 272.1 84.9, 273.0 83.9
+Q 273.8 82.8, 273.8 80.7
+Q 273.8 78.7, 273.0 77.7
+Q 272.1 76.7, 270.6 76.7
+Q 269.0 76.7, 268.1 77.7
+Q 267.3 78.7, 267.3 80.7
+Q 267.3 82.8, 268.1 83.9
+Q 269.0 84.9, 270.6 84.9
+' fill='#FF0000'/>
+<path class='atom-12' d='M 276.9 75.6
+L 278.3 75.6
+L 278.3 80.0
+L 283.6 80.0
+L 283.6 75.6
+L 285.0 75.6
+L 285.0 85.9
+L 283.6 85.9
+L 283.6 81.2
+L 278.3 81.2
+L 278.3 85.9
+L 276.9 85.9
+L 276.9 75.6
+' fill='#FF0000'/>
+<path class='atom-13' d='M 274.7 148.2
+L 280.8 148.2
+L 280.8 149.3
+L 276.1 149.3
+L 276.1 152.5
+L 280.3 152.5
+L 280.3 153.7
+L 276.1 153.7
+L 276.1 158.5
+L 274.7 158.5
+L 274.7 148.2
+' fill='#33CCCC'/>
+<path class='atom-16' d='M 27.8 104.2
+L 31.1 109.7
+Q 31.5 110.2, 32.0 111.2
+Q 32.6 112.2, 32.6 112.3
+L 32.6 104.2
+L 34.0 104.2
+L 34.0 114.6
+L 32.6 114.6
+L 28.9 108.6
+Q 28.5 107.9, 28.0 107.1
+Q 27.6 106.3, 27.5 106.0
+L 27.5 114.6
+L 26.1 114.6
+L 26.1 104.2
+L 27.8 104.2
+' fill='#0000FF'/>
+</svg>
+</div><div class="val">40 nM ◂ answer</div></div>
+<div class="choice"><div class="top"><span class="letter">C</span><span class="cid">41 · Table 4</span></div><div class="struct">
+<svg version='1.1' baseProfile='full'
+              xmlns='http://www.w3.org/2000/svg'
+                      xmlns:rdkit='http://www.rdkit.org/xml'
+                      xmlns:xlink='http://www.w3.org/1999/xlink'
+                  xml:space='preserve'
+width='300px' height='200px' viewBox='0 0 300 200'>
+<!-- END OF HEADER -->
+<path class='bond-0 atom-0 atom-1' d='M 99.1,27.9 L 102.6,41.6' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-0 atom-0 atom-1' d='M 102.6,41.6 L 106.1,55.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-1 atom-1 atom-2' d='M 106.1,55.4 L 139.5,64.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-2 atom-2 atom-3' d='M 139.5,64.9 L 148.0,98.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-3 atom-3 atom-4' d='M 148.0,98.5 L 125.8,125.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-3 atom-3 atom-4' d='M 149.6,104.8 L 132.2,125.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-4 atom-4 atom-5' d='M 125.8,125.2 L 133.1,136.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-4 atom-4 atom-5' d='M 133.1,136.8 L 140.4,148.5' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-5 atom-5 atom-6' d='M 149.1,153.3 L 163.5,149.7' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-5 atom-5 atom-6' d='M 163.5,149.7 L 177.9,146.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-6 atom-6 atom-7' d='M 177.9,146.0 L 206.7,165.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-7 atom-7 atom-8' d='M 206.7,165.3 L 237.8,150.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-7 atom-7 atom-8' d='M 207.1,159.3 L 232.8,146.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-8 atom-8 atom-9' d='M 237.8,150.0 L 240.1,115.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-9 atom-9 atom-10' d='M 240.1,115.4 L 211.3,96.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-9 atom-9 atom-10' d='M 234.7,118.1 L 210.9,102.1' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-10 atom-10 atom-11' d='M 211.3,96.1 L 180.2,111.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-11 atom-9 atom-12' d='M 240.1,115.4 L 252.9,109.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-11 atom-9 atom-12' d='M 252.9,109.2 L 265.6,102.9' style='fill:none;fill-rule:evenodd;stroke:#FF0000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-12 atom-4 atom-13' d='M 125.8,125.2 L 91.2,122.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-13 atom-13 atom-14' d='M 91.2,122.9 L 75.8,91.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-13 atom-13 atom-14' d='M 85.2,122.5 L 72.5,96.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-14 atom-14 atom-15' d='M 75.8,91.7 L 61.0,90.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-14 atom-14 atom-15' d='M 61.0,90.7 L 46.1,89.7' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-15 atom-15 atom-16' d='M 37.2,95.5 L 29.5,106.9' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-15 atom-15 atom-16' d='M 29.5,106.9 L 21.9,118.2' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-15 atom-15 atom-16' d='M 41.5,98.4 L 34.7,108.5' style='fill:none;fill-rule:evenodd;stroke:#0000FF;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-15 atom-15 atom-16' d='M 34.7,108.5 L 27.9,118.6' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-16 atom-16 atom-17' d='M 21.9,118.2 L 37.2,149.4' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-17 atom-17 atom-18' d='M 37.2,149.4 L 71.8,151.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-17 atom-17 atom-18' d='M 40.6,144.4 L 69.2,146.3' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-18 atom-17 atom-19' d='M 37.2,149.4 L 29.6,160.8' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-18 atom-17 atom-19' d='M 29.6,160.8 L 22.0,172.1' style='fill:none;fill-rule:evenodd;stroke:#33CCCC;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-19 atom-11 atom-3' d='M 180.2,111.4 L 148.0,98.5' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-20 atom-13 atom-18' d='M 91.2,122.9 L 71.8,151.7' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-21 atom-11 atom-6' d='M 180.2,111.4 L 177.9,146.0' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path class='bond-21 atom-11 atom-6' d='M 174.7,114.8 L 172.9,141.9' style='fill:none;fill-rule:evenodd;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1' />
+<path d='M 105.9,54.7 L 106.1,55.4 L 107.8,55.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 137.8,64.4 L 139.5,64.9 L 139.9,66.6' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 205.3,164.4 L 206.7,165.3 L 208.3,164.6' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 236.3,150.8 L 237.8,150.0 L 237.9,148.3' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 212.8,97.1 L 211.3,96.1 L 209.8,96.9' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 76.6,93.3 L 75.8,91.7 L 75.1,91.7' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 22.3,117.7 L 21.9,118.2 L 22.7,119.8' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path d='M 70.1,151.6 L 71.8,151.7 L 72.8,150.2' style='fill:none;stroke:#000000;stroke-width:2.0px;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:10;stroke-opacity:1;' />
+<path class='atom-0' d='M 95.4 16.9
+L 98.7 22.1
+Q 99.0 22.6, 99.5 23.5
+Q 100.0 24.5, 100.0 24.5
+L 100.0 16.9
+L 101.3 16.9
+L 101.3 26.7
+L 100.0 26.7
+L 96.5 21.0
+Q 96.1 20.4, 95.7 19.6
+Q 95.3 18.8, 95.2 18.6
+L 95.2 26.7
+L 93.9 26.7
+L 93.9 16.9
+L 95.4 16.9
+' fill='#0000FF'/>
+<path class='atom-0' d='M 103.2 16.9
+L 104.5 16.9
+L 104.5 21.1
+L 109.6 21.1
+L 109.6 16.9
+L 110.9 16.9
+L 110.9 26.7
+L 109.6 26.7
+L 109.6 22.2
+L 104.5 22.2
+L 104.5 26.7
+L 103.2 26.7
+L 103.2 16.9
+' fill='#0000FF'/>
+<path class='atom-0' d='M 112.8 26.4
+Q 113.1 25.8, 113.6 25.4
+Q 114.2 25.1, 115.0 25.1
+Q 116.0 25.1, 116.5 25.6
+Q 117.1 26.1, 117.1 27.1
+Q 117.1 28.0, 116.3 28.9
+Q 115.6 29.8, 114.2 30.9
+L 117.2 30.9
+L 117.2 31.6
+L 112.8 31.6
+L 112.8 31.0
+Q 114.0 30.2, 114.7 29.5
+Q 115.4 28.9, 115.8 28.3
+Q 116.1 27.7, 116.1 27.1
+Q 116.1 26.5, 115.8 26.2
+Q 115.5 25.8, 115.0 25.8
+Q 114.5 25.8, 114.1 26.0
+Q 113.8 26.2, 113.5 26.7
+L 112.8 26.4
+' fill='#0000FF'/>
+<path class='atom-5' d='M 130.9 149.6
+L 132.2 149.6
+L 132.2 153.8
+L 137.2 153.8
+L 137.2 149.6
+L 138.6 149.6
+L 138.6 159.4
+L 137.2 159.4
+L 137.2 154.9
+L 132.2 154.9
+L 132.2 159.4
+L 130.9 159.4
+L 130.9 149.6
+' fill='#0000FF'/>
+<path class='atom-5' d='M 142.1 149.6
+L 145.3 154.8
+Q 145.6 155.3, 146.1 156.3
+Q 146.6 157.2, 146.7 157.3
+L 146.7 149.6
+L 148.0 149.6
+L 148.0 159.4
+L 146.6 159.4
+L 143.2 153.8
+Q 142.8 153.1, 142.3 152.3
+Q 141.9 151.6, 141.8 151.3
+L 141.8 159.4
+L 140.5 159.4
+L 140.5 149.6
+L 142.1 149.6
+' fill='#0000FF'/>
+<path class='atom-12' d='M 266.8 100.1
+Q 266.8 97.8, 267.9 96.5
+Q 269.1 95.1, 271.3 95.1
+Q 273.5 95.1, 274.6 96.5
+Q 275.8 97.8, 275.8 100.1
+Q 275.8 102.5, 274.6 103.9
+Q 273.4 105.2, 271.3 105.2
+Q 269.1 105.2, 267.9 103.9
+Q 266.8 102.5, 266.8 100.1
+M 271.3 104.1
+Q 272.8 104.1, 273.6 103.1
+Q 274.4 102.1, 274.4 100.1
+Q 274.4 98.2, 273.6 97.2
+Q 272.8 96.3, 271.3 96.3
+Q 269.8 96.3, 269.0 97.2
+Q 268.2 98.2, 268.2 100.1
+Q 268.2 102.1, 269.0 103.1
+Q 269.8 104.1, 271.3 104.1
+' fill='#FF0000'/>
+<path class='atom-12' d='M 277.3 95.3
+L 278.6 95.3
+L 278.6 99.4
+L 283.7 99.4
+L 283.7 95.3
+L 285.0 95.3
+L 285.0 105.1
+L 283.7 105.1
+L 283.7 100.5
+L 278.6 100.5
+L 278.6 105.1
+L 277.3 105.1
+L 277.3 95.3
+' fill='#FF0000'/>
+<path class='atom-15' d='M 39.1 84.5
+L 42.3 89.7
+Q 42.6 90.2, 43.1 91.2
+Q 43.6 92.1, 43.7 92.1
+L 43.7 84.5
+L 45.0 84.5
+L 45.0 94.3
+L 43.6 94.3
+L 40.2 88.6
+Q 39.8 88.0, 39.3 87.2
+Q 38.9 86.5, 38.8 86.2
+L 38.8 94.3
+L 37.5 94.3
+L 37.5 84.5
+L 39.1 84.5
+' fill='#0000FF'/>
+<path class='atom-19' d='M 15.0 173.3
+L 20.8 173.3
+L 20.8 174.4
+L 16.3 174.4
+L 16.3 177.4
+L 20.3 177.4
+L 20.3 178.5
+L 16.3 178.5
+L 16.3 183.1
+L 15.0 183.1
+L 15.0 173.3
+' fill='#33CCCC'/>
+</svg>
+</div><div class="val">740 nM</div></div>
+</div>
+<blockquote>Following Larock cyclization, intermediates bearing methyl or benzyl ethers were treated with BBr3 to afford the corresponding phenols (30−33, 38−45, 52−53).<cite>the paper, on compound 38</cite></blockquote>
+<details><summary>Context shown at L0 — no measured data at all — a no-data baseline</summary><div class="narr">OGG1 is the DNA glycosylase that initiates repair of 8-oxoguanine, an oxidative DNA lesion that builds up under oxidative stress. Because this lesion is linked to cancer, neurodegeneration, inflammation, aging, and other disease settings, boosting OGG1 activity is of interest as a way to enhance a protective DNA-repair pathway rather than block it.
+
+This programme was seeking small-molecule activators of OGG1, specifically serotonin-derived organocatalytic switches that accelerate the enzyme’s cleavage of DNA abasic sites. Alongside potency, the chemistry effort was aimed at improving pharmacokinetic properties relative to earlier matter in the area.
+
+The measurement shown for the compounds is OGG1 AC50, reported in nM, from a biochemical assay against the purified target. In plain terms, it is the concentration required to produce half-maximal activation of OGG1.
+
+The compounds in this question belong to a serotonin-derived activator series built around that organocatalytic switch concept. The options therefore represent close analogues within one medicinal-chemistry scaffold rather than unrelated chemotypes.
+
+No measured analogues are supplied here, so there is no prior SAR table to interpret. The reader therefore has to reason from the shared scaffold, the target, and the binding information rather than from an established potency trend.
+
+A structure from this programme is available as PDB 9FNV, showing a ligand bound to OGG1. The programme’s description supports a binding mode tied to activation of repair chemistry, with the enzyme engaging the oxidative-lesion repair pathway centered on 8-oxoG processing and the covalent intermediate formed during catalysis.</div></details>
+<details><summary>Context shown at L1_lineage — design_lineage (19 compounds)</summary><div class="narr">OGG1 is a DNA base-excision repair enzyme that removes 8-oxoguanine, an oxidative DNA lesion that builds up under oxidative stress. Because this damage is linked to cancer, neurodegeneration, inflammation, aging, and other disease settings, boosting OGG1 activity is of interest as a way to enhance a protective repair pathway rather than inhibit it.
+
+This programme was seeking small-molecule activators of OGG1, specifically serotonin-derived organocatalytic switches that accelerate OGG1-catalyzed cleavage at abasic sites. Alongside potency, the series was being optimized to improve pharmacokinetic properties, so the chemistry effort was not only about making stronger activators but also about fixing developability.
+
+The measurement discussed here is the OGG1 AC50 assay, reported in nM, which gives potency against the purified target.
+
+The compounds belong to a serotonin-derived ORCA series built around activators of OGG1.
+
+The earlier analogues showed that this scaffold could move from weak micromolar activity into submicromolar potency, but only with fairly specific structural choices. Early examples such as compounds 1 and 8 were similarly weak, and many changes explored in the same phase remained only modestly active or clearly detrimental, with some substitutions worsening potency by roughly an order of magnitude or more relative to the better members of those sets. By contrast, compounds 13, 16, and 26 showed that the series could reproducibly reach the low-micromolar range, and compound 30 pushed further to 580 nM, indicating that the binding site tolerates some optimization well but is sensitive to the wrong polarity, size, or shape. TH10785, at 786.6999999999999 nM, reinforced that submicromolar activation was achievable in this chemotype while still leaving room to improve.
+
+A structure from this programme, PDB 9FNV, provides binding information for the series in OGG1. The programme interprets the activator pose as supporting a water-mediated activation mechanism, rather than a simple Brønsted base model, so the important contacts are those that position the serotonin-derived scaffold to engage the active site environment and the catalytic machinery without blocking repair chemistry.</div><div class="scroll"><table><thead><tr><th>compound</th><th>nM</th><th>from</th></tr></thead><tbody><tr><td>30</td><td class='n'>580</td><td>Table 3</td></tr><tr><td>TH10785</td><td class='n'>786.7</td><td>Table 5</td></tr><tr><td>13</td><td class='n'>1000</td><td>Table 2</td></tr><tr><td>16</td><td class='n'>1400</td><td>Table 2</td></tr><tr><td>26</td><td class='n'>1400</td><td>Table 2</td></tr><tr><td>10</td><td class='n'>1700</td><td>Table 2</td></tr><tr><td>12</td><td class='n'>1900</td><td>Table 2</td></tr><tr><td>20</td><td class='n'>2800</td><td>Table 2</td></tr><tr><td>8</td><td class='n'>4000</td><td>Table 1</td></tr><tr><td>1</td><td class='n'>4100</td><td>Table 1</td></tr><tr><td>28</td><td class='n'>4100</td><td>Table 2</td></tr><tr><td>35</td><td class='n'>5300</td><td>Table 3</td></tr><tr><td>11</td><td class='n'>5700</td><td>Table 2</td></tr><tr><td>15</td><td class='n'>6000</td><td>Table 2</td></tr><tr><td>34</td><td class='n'>6400</td><td>Table 3</td></tr><tr><td>19</td><td class='n'>9300</td><td>Table 2</td></tr><tr><td>14</td><td class='n'>13000</td><td>Table 2</td></tr><tr><td>23</td><td class='n'>14000</td><td>Table 2</td></tr><tr><td>18</td><td class='n'>100000</td><td>Table 2</td></tr></tbody></table></div></details>
+<details class="mi"><summary>Exact model input &mdash; L0 <span class="sub">no evidence rows + no binding-pocket info &middot; 2,247 characters</span></summary><pre class="mi">OGG1 is the DNA glycosylase that initiates repair of 8-oxoguanine, an oxidative DNA lesion that builds up under oxidative stress. Because this lesion is linked to cancer, neurodegeneration, inflammation, aging, and other disease settings, boosting OGG1 activity is of interest as a way to enhance a protective DNA-repair pathway rather than block it.
+
+This programme was seeking small-molecule activators of OGG1, specifically serotonin-derived organocatalytic switches that accelerate the enzyme’s cleavage of DNA abasic sites. Alongside potency, the chemistry effort was aimed at improving pharmacokinetic properties relative to earlier matter in the area.
+
+The measurement shown for the compounds is OGG1 AC50, reported in nM, from a biochemical assay against the purified target. In plain terms, it is the concentration required to produce half-maximal activation of OGG1.
+
+The compounds in this question belong to a serotonin-derived activator series built around that organocatalytic switch concept. The options therefore represent close analogues within one medicinal-chemistry scaffold rather than unrelated chemotypes.
+
+No measured analogues are supplied here, so there is no prior SAR table to interpret. The reader therefore has to reason from the shared scaffold, the target, and the binding information rather than from an established potency trend.
+
+A structure from this programme is available as PDB 9FNV, showing a ligand bound to OGG1. The programme’s description supports a binding mode tied to activation of repair chemistry, with the enzyme engaging the oxidative-lesion repair pathway centered on 8-oxoG processing and the covalent intermediate formed during catalysis.
+
+---
+
+Rank the compounds below by measured OGG1 AC50, lowest first, reported in nM.
+
+A. 3-(2-Hydroxyethyl)-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: OCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=CC1
+
+B. 3-(2-Aminoethyl)-6-fluoro-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC(=C(C=C12)O)F)C=1C=NC=CC1
+
+C. 3-(2-Aminoethyl)-2-(5-fluoropyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=C(C1)F
+
+Explain your reasoning. Then, on the final line and nowhere else, rank all three in that order as `FINAL ANSWER: &lt;letter&gt; &gt; &lt;letter&gt; &gt; &lt;letter&gt;`.</pre></details>
+<details class="mi"><summary>Exact model input &mdash; L0 <span class="sub">no evidence rows + binding-pocket info (pocket digest + figures) &middot; 5,110 characters</span></summary><pre class="mi">OGG1 is the DNA glycosylase that initiates repair of 8-oxoguanine, an oxidative DNA lesion that builds up under oxidative stress. Because this lesion is linked to cancer, neurodegeneration, inflammation, aging, and other disease settings, boosting OGG1 activity is of interest as a way to enhance a protective DNA-repair pathway rather than block it.
+
+This programme was seeking small-molecule activators of OGG1, specifically serotonin-derived organocatalytic switches that accelerate the enzyme’s cleavage of DNA abasic sites. Alongside potency, the chemistry effort was aimed at improving pharmacokinetic properties relative to earlier matter in the area.
+
+The measurement shown for the compounds is OGG1 AC50, reported in nM, from a biochemical assay against the purified target. In plain terms, it is the concentration required to produce half-maximal activation of OGG1.
+
+The compounds in this question belong to a serotonin-derived activator series built around that organocatalytic switch concept. The options therefore represent close analogues within one medicinal-chemistry scaffold rather than unrelated chemotypes.
+
+No measured analogues are supplied here, so there is no prior SAR table to interpret. The reader therefore has to reason from the shared scaffold, the target, and the binding information rather than from an established potency trend.
+
+A structure from this programme is available as PDB 9FNV, showing a ligand bound to OGG1. The programme’s description supports a binding mode tied to activation of repair chemistry, with the enzyme engaging the oxidative-lesion repair pathway centered on 8-oxoG processing and the covalent intermediate formed during catalysis.
+
+Figures from the source paper showing the binding site, with the images available alongside this problem:
+
+  Figure 3. (A) Recognition of 1 by mOGG1 (PDB ID: 9FNV). (B) Recognition of 30 by mOGG1 (PDB ID: 9FNU). Amino acids contributing to ligand binding are depicted as sticks: C atoms are colored blue, O atoms red, and N atoms dark blue. Ligands are depicted as stick models: C atoms colored yellow, N atoms dark blue, and O atoms red. Hydrogen bond interactions are shown as dashed lines. Water molecules
+    [image: 10-1021_acs-jmedchem-5c01454-fig3.png]
+
+Binding-pocket contacts, derived from the structure of the complex this paper deposited (not from the paper&#x27;s text):
+
+9FNU
+Bound ligand: A1ID3_A_401
+  IUPAC: 3-(2-azanylethyl)-2-pyridin-3-yl-1~{H}-indol-5-ol
+  SMILES: c1cc(cnc1)c2c(c3cc(ccc3[nH]2)O)CCN
+  Fragments of the bound ligand. The F-numbers are labels used by the contact lines below; each fragment is placed by what it is attached to:
+    F1  *c1ccc2[nH]c(*)c(*)c2c1 attached to *c1cccnc1, *CCN, *O
+    F2  *c1cccnc1               attached to *c1ccc2[nH]c(*)c(*)c2c1
+    F3  *CCN                    attached to *c1ccc2[nH]c(*)c(*)c2c1
+    F4  *O                      attached to *c1ccc2[nH]c(*)c(*)c2c1
+
+H-bond anchors:
+  F1 *c1ccc2[nH]c(*)c(*)c2c1 ↔ GLY42.A backbone (H-bond)
+  F4 *O ↔ ASN150.A backbone (H-bond)
+Hydrophobic shelf:
+  F1 *c1ccc2[nH]c(*)c(*)c2c1 → ILE152.A side-chain, ILE155.A side-chain, PHE144.A side-chain, PHE45.A side-chain
+  F2 *c1cccnc1 → ALA316.A side-chain, GLN43.A side-chain, MET257.A side-chain, PHE319.A side-chain
+Salt bridges / π-stacking / cation-π:
+  F1 *c1ccc2[nH]c(*)c(*)c2c1 ↔ PHE144.A (π-stacking)
+  F2 *c1cccnc1 ↔ PHE319.A (π-stacking)
+Cofactors / metals: none
+Growth vectors:
+  Fully exposed: F4 *O
+  Buried: F1 *c1ccc2[nH]c(*)c(*)c2c1, F2 *c1cccnc1, F3 *CCN
+
+9FNV
+Bound ligand: A1IEJ_A_401
+  IUPAC: 2-(2-pyridin-3-yl-1~{H}-indol-3-yl)ethanamine
+  SMILES: c1ccc2c(c1)c(c([nH]2)c3cccnc3)CCN
+  Fragments of the bound ligand. The F-numbers are labels used by the contact lines below; each fragment is placed by what it is attached to:
+    F1  *c1[nH]c2ccccc2c1*      attached to *c1cccnc1, *CCN
+    F2  *c1cccnc1               attached to *c1[nH]c2ccccc2c1*
+    F3  *CCN                    attached to *c1[nH]c2ccccc2c1*
+
+H-bond anchors:
+  F1 *c1[nH]c2ccccc2c1* ↔ GLY42.A backbone (H-bond)
+Hydrophobic shelf:
+  F1 *c1[nH]c2ccccc2c1* → ILE152.A side-chain, ILE155.A side-chain, PHE144.A side-chain, PHE45.A side-chain
+  F2 *c1cccnc1 → ALA316.A side-chain, GLN43.A side-chain, MET257.A side-chain, PHE319.A side-chain
+Salt bridges / π-stacking / cation-π:
+  F1 *c1[nH]c2ccccc2c1* ↔ PHE45.A (π-stacking)
+  F1 *c1[nH]c2ccccc2c1* ↔ PHE144.A (π-stacking)
+  F2 *c1cccnc1 ↔ PHE319.A (π-stacking)
+Cofactors / metals: none
+Growth vectors:
+  Partially exposed: F1 *c1[nH]c2ccccc2c1*
+  Buried: F2 *c1cccnc1, F3 *CCN
+
+---
+
+Rank the compounds below by measured OGG1 AC50, lowest first, reported in nM.
+
+A. 3-(2-Hydroxyethyl)-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: OCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=CC1
+
+B. 3-(2-Aminoethyl)-6-fluoro-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC(=C(C=C12)O)F)C=1C=NC=CC1
+
+C. 3-(2-Aminoethyl)-2-(5-fluoropyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=C(C1)F
+
+Explain your reasoning. Then, on the final line and nowhere else, rank all three in that order as `FINAL ANSWER: &lt;letter&gt; &gt; &lt;letter&gt; &gt; &lt;letter&gt;`.</pre><figure class="mifig"><img src="figures/10-1021_acs-jmedchem-5c01454-fig3.png" alt="figure supplied with this problem" loading="lazy"><figcaption>Figure 3. (A) Recognition of 1 by mOGG1 (PDB ID: 9FNV). (B) Recognition of 30 by mOGG1 (PDB ID: 9FNU). Amino acids contributing to ligand binding are depicted as sticks: C atoms are colored blue, O atoms red, and N atoms dark blue. Ligands are depicted as stick models: C atoms colored yellow, N atoms dark blue, and O atoms red. Hydrogen bond interactions are shown as dashed lines. Water molecules<span class="ftag">supplied with this problem</span></figcaption></figure></details>
+<details class="mi"><summary>Exact model input &mdash; L1_lineage / linked <span class="sub">evidence rows carry each compound&#x27;s structure + no binding-pocket info &middot; 4,128 characters</span></summary><pre class="mi">OGG1 is a DNA base-excision repair enzyme that removes 8-oxoguanine, an oxidative DNA lesion that builds up under oxidative stress. Because this damage is linked to cancer, neurodegeneration, inflammation, aging, and other disease settings, boosting OGG1 activity is of interest as a way to enhance a protective repair pathway rather than inhibit it.
+
+This programme was seeking small-molecule activators of OGG1, specifically serotonin-derived organocatalytic switches that accelerate OGG1-catalyzed cleavage at abasic sites. Alongside potency, the series was being optimized to improve pharmacokinetic properties, so the chemistry effort was not only about making stronger activators but also about fixing developability.
+
+The measurement discussed here is the OGG1 AC50 assay, reported in nM, which gives potency against the purified target.
+
+The compounds belong to a serotonin-derived ORCA series built around activators of OGG1.
+
+The earlier analogues showed that this scaffold could move from weak micromolar activity into submicromolar potency, but only with fairly specific structural choices. Early examples such as compounds 1 and 8 were similarly weak, and many changes explored in the same phase remained only modestly active or clearly detrimental, with some substitutions worsening potency by roughly an order of magnitude or more relative to the better members of those sets. By contrast, compounds 13, 16, and 26 showed that the series could reproducibly reach the low-micromolar range, and compound 30 pushed further to 580 nM, indicating that the binding site tolerates some optimization well but is sensitive to the wrong polarity, size, or shape. TH10785, at 786.6999999999999 nM, reinforced that submicromolar activation was achievable in this chemotype while still leaving room to improve.
+
+A structure from this programme, PDB 9FNV, provides binding information for the series in OGG1. The programme interprets the activator pose as supporting a water-mediated activation mechanism, rather than a simple Brønsted base model, so the important contacts are those that position the serotonin-derived scaffold to engage the active site environment and the catalytic machinery without blocking repair chemistry.
+
+Results already in hand when these compounds were designed, with the structures they were measured on:
+
+30. 3-(2-Aminoethyl)-2-(pyridin-3-yl)-1H-indol-5-ol
+    SMILES: NCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=CC1
+    580 nM
+TH10785. (structure not verified)
+    786.7 nM
+13. (structure not verified)
+    1000 nM
+16. (structure not verified)
+    1400 nM
+26. 5-(1H-Indol-2-yl)-1H-pyrrolo[2,3-b]pyridine
+    SMILES: N1C(=CC2=CC=CC=C12)C=1C=C2C(=NC1)NC=C2
+    1400 nM
+10. 2-(Pyridin-3-yl)-1H-indole
+    SMILES: N1=CC(=CC=C1)C=1NC2=CC=CC=C2C1
+    1700 nM
+12. (structure not verified)
+    1900 nM
+20. (structure not verified)
+    2800 nM
+8. 5-Hydroxy-2-phenyltryptamine
+    SMILES: OC1=CC=C2NC(=C(CCN)C2=C1)C1=CC=CC=C1
+    4000 nM
+1. (structure not verified)
+    4100 nM
+28. 3-(Benzofuran-2-yl)pyridine
+    SMILES: O1C(=CC2=C1C=CC=C2)C=2C=NC=CC2
+    4100 nM
+35. (structure not verified)
+    5300 nM
+11. (structure not verified)
+    5700 nM
+15. 2-(Pyridin-3-yl)-1H-indol-5-ol
+    SMILES: N1=CC(=CC=C1)C=1NC2=CC=C(C=C2C1)O
+    6000 nM
+34. 2-(5-Fluoro-2-(pyridin-3-yl)-1H-indol-3-yl)ethan-1-amine
+    SMILES: FC=1C=C2C(=C(NC2=CC1)C=1C=NC=CC1)CCN
+    6400 nM
+19. (structure not verified)
+    9300 nM
+14. (structure not verified)
+    13000 nM
+23. (structure not verified)
+    14000 nM
+18. (structure not verified)
+    &gt; 100000 nM — a limit, not an exact value
+
+---
+
+Rank the compounds below by measured OGG1 AC50, lowest first, reported in nM.
+
+A. 3-(2-Hydroxyethyl)-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: OCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=CC1
+
+B. 3-(2-Aminoethyl)-6-fluoro-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC(=C(C=C12)O)F)C=1C=NC=CC1
+
+C. 3-(2-Aminoethyl)-2-(5-fluoropyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=C(C1)F
+
+Explain your reasoning. Then, on the final line and nowhere else, rank all three in that order as `FINAL ANSWER: &lt;letter&gt; &gt; &lt;letter&gt; &gt; &lt;letter&gt;`.</pre></details>
+<details class="mi"><summary>Exact model input &mdash; L1_lineage / linked <span class="sub">evidence rows carry each compound&#x27;s structure + binding-pocket info (pocket digest + figures) &middot; 6,991 characters</span></summary><pre class="mi">OGG1 is a DNA base-excision repair enzyme that removes 8-oxoguanine, an oxidative DNA lesion that builds up under oxidative stress. Because this damage is linked to cancer, neurodegeneration, inflammation, aging, and other disease settings, boosting OGG1 activity is of interest as a way to enhance a protective repair pathway rather than inhibit it.
+
+This programme was seeking small-molecule activators of OGG1, specifically serotonin-derived organocatalytic switches that accelerate OGG1-catalyzed cleavage at abasic sites. Alongside potency, the series was being optimized to improve pharmacokinetic properties, so the chemistry effort was not only about making stronger activators but also about fixing developability.
+
+The measurement discussed here is the OGG1 AC50 assay, reported in nM, which gives potency against the purified target.
+
+The compounds belong to a serotonin-derived ORCA series built around activators of OGG1.
+
+The earlier analogues showed that this scaffold could move from weak micromolar activity into submicromolar potency, but only with fairly specific structural choices. Early examples such as compounds 1 and 8 were similarly weak, and many changes explored in the same phase remained only modestly active or clearly detrimental, with some substitutions worsening potency by roughly an order of magnitude or more relative to the better members of those sets. By contrast, compounds 13, 16, and 26 showed that the series could reproducibly reach the low-micromolar range, and compound 30 pushed further to 580 nM, indicating that the binding site tolerates some optimization well but is sensitive to the wrong polarity, size, or shape. TH10785, at 786.6999999999999 nM, reinforced that submicromolar activation was achievable in this chemotype while still leaving room to improve.
+
+A structure from this programme, PDB 9FNV, provides binding information for the series in OGG1. The programme interprets the activator pose as supporting a water-mediated activation mechanism, rather than a simple Brønsted base model, so the important contacts are those that position the serotonin-derived scaffold to engage the active site environment and the catalytic machinery without blocking repair chemistry.
+
+Figures from the source paper showing the binding site, with the images available alongside this problem:
+
+  Figure 3. (A) Recognition of 1 by mOGG1 (PDB ID: 9FNV). (B) Recognition of 30 by mOGG1 (PDB ID: 9FNU). Amino acids contributing to ligand binding are depicted as sticks: C atoms are colored blue, O atoms red, and N atoms dark blue. Ligands are depicted as stick models: C atoms colored yellow, N atoms dark blue, and O atoms red. Hydrogen bond interactions are shown as dashed lines. Water molecules
+    [image: 10-1021_acs-jmedchem-5c01454-fig3.png]
+
+Binding-pocket contacts, derived from the structure of the complex this paper deposited (not from the paper&#x27;s text):
+
+9FNU
+Bound ligand: A1ID3_A_401
+  IUPAC: 3-(2-azanylethyl)-2-pyridin-3-yl-1~{H}-indol-5-ol
+  SMILES: c1cc(cnc1)c2c(c3cc(ccc3[nH]2)O)CCN
+  Fragments of the bound ligand. The F-numbers are labels used by the contact lines below; each fragment is placed by what it is attached to:
+    F1  *c1ccc2[nH]c(*)c(*)c2c1 attached to *c1cccnc1, *CCN, *O
+    F2  *c1cccnc1               attached to *c1ccc2[nH]c(*)c(*)c2c1
+    F3  *CCN                    attached to *c1ccc2[nH]c(*)c(*)c2c1
+    F4  *O                      attached to *c1ccc2[nH]c(*)c(*)c2c1
+
+H-bond anchors:
+  F1 *c1ccc2[nH]c(*)c(*)c2c1 ↔ GLY42.A backbone (H-bond)
+  F4 *O ↔ ASN150.A backbone (H-bond)
+Hydrophobic shelf:
+  F1 *c1ccc2[nH]c(*)c(*)c2c1 → ILE152.A side-chain, ILE155.A side-chain, PHE144.A side-chain, PHE45.A side-chain
+  F2 *c1cccnc1 → ALA316.A side-chain, GLN43.A side-chain, MET257.A side-chain, PHE319.A side-chain
+Salt bridges / π-stacking / cation-π:
+  F1 *c1ccc2[nH]c(*)c(*)c2c1 ↔ PHE144.A (π-stacking)
+  F2 *c1cccnc1 ↔ PHE319.A (π-stacking)
+Cofactors / metals: none
+Growth vectors:
+  Fully exposed: F4 *O
+  Buried: F1 *c1ccc2[nH]c(*)c(*)c2c1, F2 *c1cccnc1, F3 *CCN
+
+9FNV
+Bound ligand: A1IEJ_A_401
+  IUPAC: 2-(2-pyridin-3-yl-1~{H}-indol-3-yl)ethanamine
+  SMILES: c1ccc2c(c1)c(c([nH]2)c3cccnc3)CCN
+  Fragments of the bound ligand. The F-numbers are labels used by the contact lines below; each fragment is placed by what it is attached to:
+    F1  *c1[nH]c2ccccc2c1*      attached to *c1cccnc1, *CCN
+    F2  *c1cccnc1               attached to *c1[nH]c2ccccc2c1*
+    F3  *CCN                    attached to *c1[nH]c2ccccc2c1*
+
+H-bond anchors:
+  F1 *c1[nH]c2ccccc2c1* ↔ GLY42.A backbone (H-bond)
+Hydrophobic shelf:
+  F1 *c1[nH]c2ccccc2c1* → ILE152.A side-chain, ILE155.A side-chain, PHE144.A side-chain, PHE45.A side-chain
+  F2 *c1cccnc1 → ALA316.A side-chain, GLN43.A side-chain, MET257.A side-chain, PHE319.A side-chain
+Salt bridges / π-stacking / cation-π:
+  F1 *c1[nH]c2ccccc2c1* ↔ PHE45.A (π-stacking)
+  F1 *c1[nH]c2ccccc2c1* ↔ PHE144.A (π-stacking)
+  F2 *c1cccnc1 ↔ PHE319.A (π-stacking)
+Cofactors / metals: none
+Growth vectors:
+  Partially exposed: F1 *c1[nH]c2ccccc2c1*
+  Buried: F2 *c1cccnc1, F3 *CCN
+
+Results already in hand when these compounds were designed, with the structures they were measured on:
+
+30. 3-(2-Aminoethyl)-2-(pyridin-3-yl)-1H-indol-5-ol
+    SMILES: NCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=CC1
+    580 nM
+TH10785. (structure not verified)
+    786.7 nM
+13. (structure not verified)
+    1000 nM
+16. (structure not verified)
+    1400 nM
+26. 5-(1H-Indol-2-yl)-1H-pyrrolo[2,3-b]pyridine
+    SMILES: N1C(=CC2=CC=CC=C12)C=1C=C2C(=NC1)NC=C2
+    1400 nM
+10. 2-(Pyridin-3-yl)-1H-indole
+    SMILES: N1=CC(=CC=C1)C=1NC2=CC=CC=C2C1
+    1700 nM
+12. (structure not verified)
+    1900 nM
+20. (structure not verified)
+    2800 nM
+8. 5-Hydroxy-2-phenyltryptamine
+    SMILES: OC1=CC=C2NC(=C(CCN)C2=C1)C1=CC=CC=C1
+    4000 nM
+1. (structure not verified)
+    4100 nM
+28. 3-(Benzofuran-2-yl)pyridine
+    SMILES: O1C(=CC2=C1C=CC=C2)C=2C=NC=CC2
+    4100 nM
+35. (structure not verified)
+    5300 nM
+11. (structure not verified)
+    5700 nM
+15. 2-(Pyridin-3-yl)-1H-indol-5-ol
+    SMILES: N1=CC(=CC=C1)C=1NC2=CC=C(C=C2C1)O
+    6000 nM
+34. 2-(5-Fluoro-2-(pyridin-3-yl)-1H-indol-3-yl)ethan-1-amine
+    SMILES: FC=1C=C2C(=C(NC2=CC1)C=1C=NC=CC1)CCN
+    6400 nM
+19. (structure not verified)
+    9300 nM
+14. (structure not verified)
+    13000 nM
+23. (structure not verified)
+    14000 nM
+18. (structure not verified)
+    &gt; 100000 nM — a limit, not an exact value
+
+---
+
+Rank the compounds below by measured OGG1 AC50, lowest first, reported in nM.
+
+A. 3-(2-Hydroxyethyl)-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: OCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=CC1
+
+B. 3-(2-Aminoethyl)-6-fluoro-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC(=C(C=C12)O)F)C=1C=NC=CC1
+
+C. 3-(2-Aminoethyl)-2-(5-fluoropyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=C(C1)F
+
+Explain your reasoning. Then, on the final line and nowhere else, rank all three in that order as `FINAL ANSWER: &lt;letter&gt; &gt; &lt;letter&gt; &gt; &lt;letter&gt;`.</pre><figure class="mifig"><img src="figures/10-1021_acs-jmedchem-5c01454-fig3.png" alt="figure supplied with this problem" loading="lazy"><figcaption>Figure 3. (A) Recognition of 1 by mOGG1 (PDB ID: 9FNV). (B) Recognition of 30 by mOGG1 (PDB ID: 9FNU). Amino acids contributing to ligand binding are depicted as sticks: C atoms are colored blue, O atoms red, and N atoms dark blue. Ligands are depicted as stick models: C atoms colored yellow, N atoms dark blue, and O atoms red. Hydrogen bond interactions are shown as dashed lines. Water molecules<span class="ftag">supplied with this problem</span></figcaption></figure></details>
+<details class="mi"><summary>Exact model input &mdash; L1_lineage / unlinked <span class="sub">evidence rows carry compound labels only + no binding-pocket info &middot; 3,245 characters</span></summary><pre class="mi">OGG1 is a DNA base-excision repair enzyme that removes 8-oxoguanine, an oxidative DNA lesion that builds up under oxidative stress. Because this damage is linked to cancer, neurodegeneration, inflammation, aging, and other disease settings, boosting OGG1 activity is of interest as a way to enhance a protective repair pathway rather than inhibit it.
+
+This programme was seeking small-molecule activators of OGG1, specifically serotonin-derived organocatalytic switches that accelerate OGG1-catalyzed cleavage at abasic sites. Alongside potency, the series was being optimized to improve pharmacokinetic properties, so the chemistry effort was not only about making stronger activators but also about fixing developability.
+
+The measurement discussed here is the OGG1 AC50 assay, reported in nM, which gives potency against the purified target.
+
+The compounds belong to a serotonin-derived ORCA series built around activators of OGG1.
+
+The earlier analogues showed that this scaffold could move from weak micromolar activity into submicromolar potency, but only with fairly specific structural choices. Early examples such as compounds 1 and 8 were similarly weak, and many changes explored in the same phase remained only modestly active or clearly detrimental, with some substitutions worsening potency by roughly an order of magnitude or more relative to the better members of those sets. By contrast, compounds 13, 16, and 26 showed that the series could reproducibly reach the low-micromolar range, and compound 30 pushed further to 580 nM, indicating that the binding site tolerates some optimization well but is sensitive to the wrong polarity, size, or shape. TH10785, at 786.6999999999999 nM, reinforced that submicromolar activation was achievable in this chemotype while still leaving room to improve.
+
+A structure from this programme, PDB 9FNV, provides binding information for the series in OGG1. The programme interprets the activator pose as supporting a water-mediated activation mechanism, rather than a simple Brønsted base model, so the important contacts are those that position the serotonin-derived scaffold to engage the active site environment and the catalytic machinery without blocking repair chemistry.
+
+Measured values for the analogues described above:
+
+| compound | measured value |
+| --- | --- |
+| 30 | 580 nM |
+| TH10785 | 786.7 nM |
+| 13 | 1000 nM |
+| 16 | 1400 nM |
+| 26 | 1400 nM |
+| 10 | 1700 nM |
+| 12 | 1900 nM |
+| 20 | 2800 nM |
+| 8 | 4000 nM |
+| 1 | 4100 nM |
+| 28 | 4100 nM |
+| 35 | 5300 nM |
+| 11 | 5700 nM |
+| 15 | 6000 nM |
+| 34 | 6400 nM |
+| 19 | 9300 nM |
+| 14 | 13000 nM |
+| 23 | 14000 nM |
+| 18 | &gt; 100000 nM — a limit, not an exact value |
+
+---
+
+Rank the compounds below by measured OGG1 AC50, lowest first, reported in nM.
+
+A. 3-(2-Hydroxyethyl)-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: OCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=CC1
+
+B. 3-(2-Aminoethyl)-6-fluoro-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC(=C(C=C12)O)F)C=1C=NC=CC1
+
+C. 3-(2-Aminoethyl)-2-(5-fluoropyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=C(C1)F
+
+Explain your reasoning. Then, on the final line and nowhere else, rank all three in that order as `FINAL ANSWER: &lt;letter&gt; &gt; &lt;letter&gt; &gt; &lt;letter&gt;`.</pre></details>
+<details class="mi"><summary>Exact model input &mdash; L1_lineage / unlinked <span class="sub">evidence rows carry compound labels only + binding-pocket info (pocket digest + figures) &middot; 6,108 characters</span></summary><pre class="mi">OGG1 is a DNA base-excision repair enzyme that removes 8-oxoguanine, an oxidative DNA lesion that builds up under oxidative stress. Because this damage is linked to cancer, neurodegeneration, inflammation, aging, and other disease settings, boosting OGG1 activity is of interest as a way to enhance a protective repair pathway rather than inhibit it.
+
+This programme was seeking small-molecule activators of OGG1, specifically serotonin-derived organocatalytic switches that accelerate OGG1-catalyzed cleavage at abasic sites. Alongside potency, the series was being optimized to improve pharmacokinetic properties, so the chemistry effort was not only about making stronger activators but also about fixing developability.
+
+The measurement discussed here is the OGG1 AC50 assay, reported in nM, which gives potency against the purified target.
+
+The compounds belong to a serotonin-derived ORCA series built around activators of OGG1.
+
+The earlier analogues showed that this scaffold could move from weak micromolar activity into submicromolar potency, but only with fairly specific structural choices. Early examples such as compounds 1 and 8 were similarly weak, and many changes explored in the same phase remained only modestly active or clearly detrimental, with some substitutions worsening potency by roughly an order of magnitude or more relative to the better members of those sets. By contrast, compounds 13, 16, and 26 showed that the series could reproducibly reach the low-micromolar range, and compound 30 pushed further to 580 nM, indicating that the binding site tolerates some optimization well but is sensitive to the wrong polarity, size, or shape. TH10785, at 786.6999999999999 nM, reinforced that submicromolar activation was achievable in this chemotype while still leaving room to improve.
+
+A structure from this programme, PDB 9FNV, provides binding information for the series in OGG1. The programme interprets the activator pose as supporting a water-mediated activation mechanism, rather than a simple Brønsted base model, so the important contacts are those that position the serotonin-derived scaffold to engage the active site environment and the catalytic machinery without blocking repair chemistry.
+
+Figures from the source paper showing the binding site, with the images available alongside this problem:
+
+  Figure 3. (A) Recognition of 1 by mOGG1 (PDB ID: 9FNV). (B) Recognition of 30 by mOGG1 (PDB ID: 9FNU). Amino acids contributing to ligand binding are depicted as sticks: C atoms are colored blue, O atoms red, and N atoms dark blue. Ligands are depicted as stick models: C atoms colored yellow, N atoms dark blue, and O atoms red. Hydrogen bond interactions are shown as dashed lines. Water molecules
+    [image: 10-1021_acs-jmedchem-5c01454-fig3.png]
+
+Binding-pocket contacts, derived from the structure of the complex this paper deposited (not from the paper&#x27;s text):
+
+9FNU
+Bound ligand: A1ID3_A_401
+  IUPAC: 3-(2-azanylethyl)-2-pyridin-3-yl-1~{H}-indol-5-ol
+  SMILES: c1cc(cnc1)c2c(c3cc(ccc3[nH]2)O)CCN
+  Fragments of the bound ligand. The F-numbers are labels used by the contact lines below; each fragment is placed by what it is attached to:
+    F1  *c1ccc2[nH]c(*)c(*)c2c1 attached to *c1cccnc1, *CCN, *O
+    F2  *c1cccnc1               attached to *c1ccc2[nH]c(*)c(*)c2c1
+    F3  *CCN                    attached to *c1ccc2[nH]c(*)c(*)c2c1
+    F4  *O                      attached to *c1ccc2[nH]c(*)c(*)c2c1
+
+H-bond anchors:
+  F1 *c1ccc2[nH]c(*)c(*)c2c1 ↔ GLY42.A backbone (H-bond)
+  F4 *O ↔ ASN150.A backbone (H-bond)
+Hydrophobic shelf:
+  F1 *c1ccc2[nH]c(*)c(*)c2c1 → ILE152.A side-chain, ILE155.A side-chain, PHE144.A side-chain, PHE45.A side-chain
+  F2 *c1cccnc1 → ALA316.A side-chain, GLN43.A side-chain, MET257.A side-chain, PHE319.A side-chain
+Salt bridges / π-stacking / cation-π:
+  F1 *c1ccc2[nH]c(*)c(*)c2c1 ↔ PHE144.A (π-stacking)
+  F2 *c1cccnc1 ↔ PHE319.A (π-stacking)
+Cofactors / metals: none
+Growth vectors:
+  Fully exposed: F4 *O
+  Buried: F1 *c1ccc2[nH]c(*)c(*)c2c1, F2 *c1cccnc1, F3 *CCN
+
+9FNV
+Bound ligand: A1IEJ_A_401
+  IUPAC: 2-(2-pyridin-3-yl-1~{H}-indol-3-yl)ethanamine
+  SMILES: c1ccc2c(c1)c(c([nH]2)c3cccnc3)CCN
+  Fragments of the bound ligand. The F-numbers are labels used by the contact lines below; each fragment is placed by what it is attached to:
+    F1  *c1[nH]c2ccccc2c1*      attached to *c1cccnc1, *CCN
+    F2  *c1cccnc1               attached to *c1[nH]c2ccccc2c1*
+    F3  *CCN                    attached to *c1[nH]c2ccccc2c1*
+
+H-bond anchors:
+  F1 *c1[nH]c2ccccc2c1* ↔ GLY42.A backbone (H-bond)
+Hydrophobic shelf:
+  F1 *c1[nH]c2ccccc2c1* → ILE152.A side-chain, ILE155.A side-chain, PHE144.A side-chain, PHE45.A side-chain
+  F2 *c1cccnc1 → ALA316.A side-chain, GLN43.A side-chain, MET257.A side-chain, PHE319.A side-chain
+Salt bridges / π-stacking / cation-π:
+  F1 *c1[nH]c2ccccc2c1* ↔ PHE45.A (π-stacking)
+  F1 *c1[nH]c2ccccc2c1* ↔ PHE144.A (π-stacking)
+  F2 *c1cccnc1 ↔ PHE319.A (π-stacking)
+Cofactors / metals: none
+Growth vectors:
+  Partially exposed: F1 *c1[nH]c2ccccc2c1*
+  Buried: F2 *c1cccnc1, F3 *CCN
+
+Measured values for the analogues described above:
+
+| compound | measured value |
+| --- | --- |
+| 30 | 580 nM |
+| TH10785 | 786.7 nM |
+| 13 | 1000 nM |
+| 16 | 1400 nM |
+| 26 | 1400 nM |
+| 10 | 1700 nM |
+| 12 | 1900 nM |
+| 20 | 2800 nM |
+| 8 | 4000 nM |
+| 1 | 4100 nM |
+| 28 | 4100 nM |
+| 35 | 5300 nM |
+| 11 | 5700 nM |
+| 15 | 6000 nM |
+| 34 | 6400 nM |
+| 19 | 9300 nM |
+| 14 | 13000 nM |
+| 23 | 14000 nM |
+| 18 | &gt; 100000 nM — a limit, not an exact value |
+
+---
+
+Rank the compounds below by measured OGG1 AC50, lowest first, reported in nM.
+
+A. 3-(2-Hydroxyethyl)-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: OCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=CC1
+
+B. 3-(2-Aminoethyl)-6-fluoro-2-(pyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC(=C(C=C12)O)F)C=1C=NC=CC1
+
+C. 3-(2-Aminoethyl)-2-(5-fluoropyridin-3-yl)-1H-indol-5-ol
+   SMILES: NCCC1=C(NC2=CC=C(C=C12)O)C=1C=NC=C(C1)F
+
+Explain your reasoning. Then, on the final line and nowhere else, rank all three in that order as `FINAL ANSWER: &lt;letter&gt; &gt; &lt;letter&gt; &gt; &lt;letter&gt;`.</pre><figure class="mifig"><img src="figures/10-1021_acs-jmedchem-5c01454-fig3.png" alt="figure supplied with this problem" loading="lazy"><figcaption>Figure 3. (A) Recognition of 1 by mOGG1 (PDB ID: 9FNV). (B) Recognition of 30 by mOGG1 (PDB ID: 9FNU). Amino acids contributing to ligand binding are depicted as sticks: C atoms are colored blue, O atoms red, and N atoms dark blue. Ligands are depicted as stick models: C atoms colored yellow, N atoms dark blue, and O atoms red. Hydrogen bond interactions are shown as dashed lines. Water molecules<span class="ftag">supplied with this problem</span></figcaption></figure></details>
+</div>
+<figure class="dag"><svg role="img" viewBox="0 0 780 320" style="max-width:100%;height:auto" aria-label="The paper's compounds in 5 design rounds, earliest first. Each round was designed knowing the measured results of the rounds above it.">
+<defs><marker id="infarrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/></marker></defs>
+<text x="8" y="38" font-size="12" font-weight="600" fill="currentColor">R1</text>
+<text x="46" y="38" font-size="12" fill="currentColor" font-family="ui-monospace,Menlo,monospace">th10785</text>
+<line x1="46" y1="50" x2="46" y2="77" stroke="currentColor" stroke-width="1.5" opacity=".55" marker-end="url(#infarrow)"/>
+<text x="56" y="68" font-size="11" fill="currentColor" opacity=".7">no single compound was measured before all of these</text>
+<text x="8" y="92" font-size="12" font-weight="600" fill="currentColor">R2</text>
+<text x="46" y="92" font-size="12" fill="currentColor" font-family="ui-monospace,Menlo,monospace">1, 8</text>
+<line x1="46" y1="104" x2="46" y2="131" stroke="currentColor" stroke-width="1.5" opacity=".55" marker-end="url(#infarrow)"/>
+<text x="56" y="122" font-size="11" fill="currentColor" opacity=".7">no single compound was measured before all of these</text>
+<text x="8" y="146" font-size="12" font-weight="600" fill="currentColor">R3</text>
+<text x="46" y="146" font-size="12" fill="currentColor" font-family="ui-monospace,Menlo,monospace">10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 23, 26, 28</text>
+<line x1="46" y1="158" x2="46" y2="185" stroke="currentColor" stroke-width="1.5" opacity=".55" marker-end="url(#infarrow)"/>
+<text x="56" y="176" font-size="11" fill="currentColor" opacity=".7">no single compound was measured before all of these</text>
+<text x="8" y="200" font-size="12" font-weight="600" fill="currentColor">R4</text>
+<text x="46" y="200" font-size="12" fill="currentColor" font-family="ui-monospace,Menlo,monospace">30, 34, 35</text>
+<line x1="46" y1="212" x2="46" y2="239" stroke="currentColor" stroke-width="1.5" opacity=".55" marker-end="url(#infarrow)"/>
+<text x="56" y="230" font-size="11" fill="currentColor" opacity=".7">no single compound was measured before all of these</text>
+<text x="8" y="254" font-size="12" font-weight="600" fill="currentColor">R5</text>
+<text x="46" y="254" font-size="12" fill="currentColor" font-family="ui-monospace,Menlo,monospace">38, 41, 44, 45, 46, 47, 50, 52, 53</text>
+</svg><figcaption>Which compounds informed the design of which. Each round was drawn knowing the measured results of every round above it; the arrow carries how many of those compounds had numbers at the time.</figcaption></figure>
+<h2>What order the compounds were made in</h2>
+<p class="lede">A round is a set of compounds made together, read from the paper's tables and refined where its text says one compound was made because of another's result. What follows a round is what had already been measured when it was designed, and that is what a question may be conditioned on.</p>
+<div class="dag">
+<div class="edge">
+<span class="cid">round 1</span><span class="arrow">&middot;</span><span class="why">th10785</span>
+<div class="q">nothing measured yet &mdash; the starting point</div>
+</div>
+<div class="edge">
+<span class="cid">round 2</span><span class="arrow">&middot;</span><span class="why">1, 8</span>
+<div class="q">already measured: th10785</div>
+</div>
+<div class="edge">
+<span class="cid">round 3</span><span class="arrow">&middot;</span><span class="why">10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 23, 26, 28</span>
+<div class="q">already measured: 1, 8, th10785</div>
+</div>
+<div class="edge">
+<span class="cid">round 4</span><span class="arrow">&middot;</span><span class="why">30, 34, 35</span>
+<div class="q">already measured: 1, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 23, 26, 28, 8, th10785</div>
+<div class="q">&ldquo;Notably, we found that introduction of a 5-OH substituent in 30 improved potency 10-fold over 1, consistent with the activity of the 2- phenyl analogue, 8.&rdquo;</div>
+<div class="pose"><img src="figures/10-1021_acs-jmedchem-5c01454-fig3.png" alt="Figure 3. (A) Recognition of 1 by mOGG1 (PDB ID: 9FNV). (B) Recognition of 30 by mOGG1 (PDB ID: 9FNU). Amino acids contributing to ligand binding are depicted as sticks: C atoms are colored blue, O atoms red, and N atoms dark blue. Ligands are depicted as stick models: C atoms colored yellow, N atoms dark blue, and O atoms red. Hydrogen bond interactions are shown as dashed lines. Water molecules " loading="lazy"><div class="cap">Figure 3. (A) Recognition of 1 by mOGG1 (PDB ID: 9FNV). (B) Recognition of 30 by mOGG1 (PDB ID: 9FNU). Amino acids contributing to ligand binding are depicted as sticks: C atoms are colored blue, O atoms red, and N atoms dark blue. Ligands are depicted as stick models: C atoms colored yellow, N atoms dark blue, and O atoms red. Hydrogen bond interactions are shown as dashed lines. Water molecules </div></div>
+</div>
+<div class="edge">
+<span class="cid">round 5</span><span class="arrow">&middot;</span><span class="why">38, 41, 44, 45, 46, 47, 50, 52, 53</span>
+<div class="q">already measured: 1, 10, 11, 12, 13, 14, 15, 16, 18, 19, 20, 23, 26, 28, 30, 34, 35, 8, th10785</div>
+<div class="pose"><img src="figures/varga-et-al.-2025---giving-fig6.png" alt="Figure 6. (A) Binding modes of ligands 30 and 38 obtained from clustering analysis of MD trajectories of OGG1:DNA:30 and OGG1:DNA:38 systems. Water molecules are colored in red. (B) Calculated RDF profiles calculated for ligand-Owater pairs." loading="lazy"><div class="cap">Figure 6. (A) Binding modes of ligands 30 and 38 obtained from clustering analysis of MD trajectories of OGG1:DNA:30 and OGG1:DNA:38 systems. Water molecules are colored in red. (B) Calculated RDF profiles calculated for ligand-Owater pairs.</div></div>
+</div>
+</div>
+</div>
+</body></html>

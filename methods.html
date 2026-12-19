@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Methods — DMTA-Bench</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;600;650&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%231c6b6b%22%3E%3Cpath%20d%3D%22M8.6%202.6%20L16%206.85%20L16%2015.35%20L8.6%2019.6%20L1.2%2015.35%20L1.2%206.85%20Z%22%2F%3E%3Cpath%20d%3D%22M16.2%2015.5%20L18.6%2017%22%20stroke%3D%22%231c6b6b%22%20stroke-width%3D%222.1%22%20stroke-linecap%3D%22round%22%2F%3E%3Ccircle%20cx%3D%2220.8%22%20cy%3D%2218.4%22%20r%3D%223%22%2F%3E%3C%2Fsvg%3E">
+<style>
+:root{
+  --paper:#fbfaf7; --ink:#1b1c1e; --muted:#6a6d73; --rule:#e2ded6;
+  --card:#ffffff; --accent:#1c6b6b; --gold:#0f7a4f; --goldbg:#eaf6ee;
+  --warn:#9a4a1f; --code:#f3f1ec;
+  --serif:"Spectral",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --paper:#15161a; --ink:#e8e6e1; --muted:#9a9ca2; --rule:#2c2e34;
+  --card:#1c1e23; --accent:#6fc0bb; --gold:#5fd39a; --goldbg:#16302a;
+  --warn:#e0a173; --code:#22242a; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --paper:#15161a; --ink:#e8e6e1; --muted:#9a9ca2; --rule:#2c2e34;
+  --card:#1c1e23; --accent:#6fc0bb; --gold:#5fd39a; --goldbg:#16302a;
+  --warn:#e0a173; --code:#22242a; color-scheme:dark;}
+body{background:var(--paper);color:var(--ink);font-family:var(--sans);
+  font-size:17px;line-height:1.7;}
+.wrap{max-width:64rem;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:2.5rem 4rem;}
+h1{font-family:var(--serif);font-size:clamp(1.7rem,4.5vw,2.5rem);line-height:1.12;
+  margin:0 0 .5rem;text-wrap:balance;font-weight:600;letter-spacing:-.01em;}
+h1.lockup{display:flex;align-items:center;gap:.6rem}
+h1.lockup svg.logo{width:.82em;height:.82em;flex:0 0 auto;color:var(--accent)}
+h2{font-family:var(--serif);font-size:1.8rem;font-weight:600;margin:3.4rem 0 .7rem;
+  text-wrap:balance;}
+pre.digest{font-family:var(--mono);font-size:.92rem;line-height:1.65;
+  white-space:pre-wrap;overflow-wrap:anywhere;background:var(--code);
+  border:1px solid var(--rule);border-left:3px solid var(--accent);
+  border-radius:7px;padding:1rem 1.15rem;margin:1.2rem 0 1.4rem;
+  max-width:52rem;color:var(--ink);overflow-x:auto}
+h3{font-family:var(--serif);font-size:1.45rem;font-weight:600;letter-spacing:0;
+  color:var(--ink);margin:1.8rem 0 .5rem;}
+p{margin:0 0 .9rem;max-width:68ch}
+.tagline{font-family:var(--sans);font-size:1.15rem;font-weight:500;
+  color:var(--accent);margin:-.4rem 0 1rem;letter-spacing:.01em}
+.lede{font-size:1.2rem;color:var(--muted);max-width:70ch;margin-bottom:2rem;
+  line-height:1.6}
+.stats{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+  margin:0 0 2rem;padding:0;list-style:none}
+.stats li{border:1px solid var(--rule);border-radius:6px;background:var(--card);
+  padding:.7rem .85rem;min-width:0}
+.stats b{display:block;font-family:var(--mono);font-size:1.5rem;font-weight:600;
+  line-height:1.1;font-variant-numeric:tabular-nums}
+.stats span{font-size:.85rem;color:var(--muted);display:block;margin-top:.2rem}
+.scroll{overflow-x:auto;border:1px solid var(--rule);border-radius:6px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:.95rem}
+th,td{text-align:left;padding:.55rem .7rem;border-bottom:1px solid var(--rule);
+  vertical-align:top;white-space:nowrap}
+th{font-family:var(--sans);font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;
+  color:var(--muted);font-weight:650;position:sticky;top:0;background:var(--card)}
+td.n,th.n{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+tr:last-child td{border-bottom:0}
+td a{color:var(--ink);text-decoration:none;font-weight:600;border-bottom:1px solid var(--accent)}
+td a:hover{color:var(--accent)}
+.sub{color:var(--muted);font-size:.88rem;white-space:normal;max-width:26rem;
+  display:block;font-weight:400;margin-top:.1rem}
+.tag{font-family:var(--mono);font-size:.68rem;border:1px solid var(--rule);
+  border-radius:3px;padding:.05rem .3rem;color:var(--muted);margin-right:.2rem}
+.tag.own{border-color:var(--gold);color:var(--gold)}
+.tag.lvl{border-color:var(--accent);color:var(--accent)}
+.zero{color:var(--muted);opacity:.45}
+.note{border-left:2px solid var(--accent);padding:.1rem 0 .1rem 1rem;margin:1.5rem 0;
+  color:var(--muted);font-size:1rem}
+.note b{color:var(--ink)}
+dl{margin:0 0 1.5rem;display:grid;gap:.5rem 1.25rem;
+  grid-template-columns:auto 1fr;align-items:baseline}
+dt{font-family:var(--mono);font-size:.95rem;color:var(--accent);
+  font-weight:600}
+dd{margin:0;font-size:1rem;color:var(--muted);min-width:0}
+footer{margin-top:3rem;padding-top:1.25rem;border-top:1px solid var(--rule);
+  font-size:.95rem;color:var(--muted)}
+</style>
+<style>
+.chart{margin:1.6rem 0 2rem;padding:0;max-width:900px}
+.chart svg{display:block;color:var(--ink);width:100%;height:auto}
+.chart figcaption{font-size:1rem;color:var(--muted);margin-top:.65rem;
+  line-height:1.6;max-width:62ch}
+/* the statistics section is a run of short headed blocks; without a rule above each
+   one the figures read as a single undifferentiated column */
+h3.statline{margin:3.2rem 0 .4rem;padding-top:1.1rem;border-top:2px solid var(--ink);
+  font-size:1.45rem;letter-spacing:0;text-transform:none;font-weight:650;
+  font-family:var(--serif)}
+h3.statline + p{margin-top:.5rem;color:var(--muted);font-size:1.05rem;
+  line-height:1.65;max-width:68ch}
+</style>
+</head>
+<body>
+<div class="wrap">
+<p class="prov"><a href="index.html">&larr; benchmark</a></p>
+<h1>Methods</h1>
+<p class="lede">Procedure used to generate the benchmark from published medicinal chemistry papers. All counts on this page are computed from the current release.</p>
+<h2>1. Corpus</h2>
+<p>The source corpus is research papers from the <i>Journal of Medicinal Chemistry</i> and the <i>European Journal of Medicinal Chemistry</i>, each reporting the synthesis and biological evaluation of a compound series. Papers are identified by DOI throughout. A minority yield problems; the remainder are excluded at one of the stages below, most often because too few compounds can be structurally verified or because no two tables share an endpoint. Counts for every stage are in section 12.</p>
+<h2>2. Extraction and verification</h2>
+<p>Compound records and measured values are read from the full text of each paper by a language model working on the whole document. The tables are read again by separate readers: one from the PDF's text layer and, for a table that is a picture with no text to check, one from page images. The whole-document read owns every value it reports; a table reader adds a value only for a compound and measurement the whole read lacks. Where the readers report different numbers for the same compound and endpoint the cell is refused, not settled in favour of either, so a value that two readers dispute does not reach a question; a table on which they disagree is settled against the printed page.</p>
+<p>Structures are never inferred from drawings. Each compound's published IUPAC name is parsed with OPSIN, and the parse is accepted unless the paper's own printed characterisation contradicts it: 100,206 structures are accepted, of which 70,195 are corroborated by a printed molecular formula or exact mass, while 3,994 parsed structures are rejected because a printed witness disagrees. Absent evidence and contrary evidence are treated differently, since most analogue series are characterised in Supporting Information that is not read here. Composition, not connectivity, is what corroboration establishes; every record carries which basis it rests on, so the corroborated subset can be recovered by anyone wanting the stricter standard.</p>
+<p>An accepted name is also checked against the paper's own text, which must print the name with its compound label beside it. A compound whose name fails that check is never offered as a choice.</p>
+<p>Values are converted at extraction to one canonical unit per endpoint (nM for potency, minutes for half-lives), with the printed value and unit retained alongside. Values on scales with no common conversion (pA2, &micro;g/mL, mg/L) are flagged and cannot serve as evidence for a problem posed in molar units.</p>
+<h2>3. Reconstructing the order of synthesis</h2>
+<p>A problem is only well posed if the evidence supplied to it predates the compounds being ranked. Papers rarely state synthetic chronology directly, so it is reconstructed from two sources.</p>
+<p>First, table structure. Compounds are grouped by the table that reports them, and tables are ordered as printed, on the assumption that Table 3 precedes Table 4. A compound appearing in more than one table is assigned to the earliest, on the assumption that it is a lead carried forward.</p>
+<p>Second, the authors' own statements. Where the text asserts that one compound was prepared in response to another's result &mdash; for example "further attempts to improve activity" or "a two-fold increase over" &mdash; that relation subdivides the table. Candidate relations are proposed by a language model and filtered: a relation is accepted only if it asserts that a measured result was known, and only if the quoted sentence names the compound. Claims of structural derivation are discarded, since they carry no information about timing. Where accepted relations are mutually inconsistent, the compounds involved are left unassigned; arbitrary resolution is not attempted, and unassigned compounds are never used as evidence. Reference compounds from prior literature are assigned to the first round.</p>
+<p>Each round boundary is published with the sentence that justifies it on the corresponding paper page, so the reconstruction can be audited against the source.</p>
+<h2>4. Problem construction</h2>
+<p>A candidate problem is a set of three verified compounds assigned to the same round and measured on the same assay in the same unit. Separation is required <b>pairwise</b>: every pair of the three must differ by at least 3-fold, relaxed to 2-fold where all three come from the same design round. The relaxation is necessary because a design round explores variations on one idea and analogues made together often measure within 3-fold of each other; applied unrelaxed, the rule left some papers with no problems at all. Since the criterion is pairwise, three choices span at least 4-fold overall within a round, and at least 9-fold where the rule applies across rounds.</p>
+<p>Two endpoint classes are treated differently. For logarithmic endpoints (logD, logP, pKa) the same stringency is applied on the log axis, as log<sub>10</sub>(3) = 0.48 units, or 0.30 within a round. For readouts reported as percentages, such as percent remaining in a microsomal stability assay, separation is an absolute gap of 15 percentage points, since a ratio between two percentages is not a meaningful measure of difference. A further check at assembly requires the best value to exceed the second-best by 1.5-fold and the triple to span 2-fold; it is weaker than the pairwise rule and rarely binds. These are fixed thresholds applied to every assay; see section 11.</p>
+<p>The correct answer is the compound with the best measured value, with the direction of "best" determined by the endpoint (i.e. lowest for an IC50 against the intended target, highest for a selectivity ratio or for a cytotoxicity IC50 against a normal cell line). Endpoints with no inherent direction, such as logP and pKa, are asked as factual questions ("which compound has the highest measured logP") and are recorded separately so that a scorer does not pool them with judgement questions.</p>
+<p>The accompanying context is written by a language model from extracted facts only, and is constrained by the criteria in section 8. Correct answers are assigned to answer positions by a dealer that balances across problems, so that a constant response scores at chance.</p>
+<h2>5. Which endpoints are asked about</h2>
+<p>A question is only as meaningful as the quantity it ranks, so not every measured endpoint becomes one. These are the endpoints that do, with the number of problems each carries:</p>
+<div class="scroll"><table><thead><tr><th>endpoint</th><th class=n>problems</th><th class=n>measured rows in the corpus</th></tr></thead><tbody>
+<tr><td>potency_target</td><td class=n>4218</td><td class=n>60,055</td></tr>
+<tr><td>selectivity_fold</td><td class=n>227</td><td class=n>9,552</td></tr>
+<tr><td>cytotox_ic50</td><td class=n>215</td><td class=n>15,793</td></tr>
+<tr><td>logD</td><td class=n>101</td><td class=n>2,190</td></tr>
+<tr><td>clint_hlm</td><td class=n>100</td><td class=n>1,672</td></tr>
+<tr><td>pk_auc</td><td class=n>92</td><td class=n>6,004</td></tr>
+<tr><td>stability_microsomal</td><td class=n>86</td><td class=n>2,550</td></tr>
+<tr><td>papp_caco2</td><td class=n>83</td><td class=n>1,304</td></tr>
+<tr><td>efflux_ratio</td><td class=n>77</td><td class=n>1,173</td></tr>
+<tr><td>pk_cmax</td><td class=n>70</td><td class=n>4,348</td></tr>
+<tr><td>pk_cl</td><td class=n>69</td><td class=n>5,011</td></tr>
+<tr><td>solubility_kinetic</td><td class=n>60</td><td class=n>1,245</td></tr>
+<tr><td>solubility_aqueous</td><td class=n>55</td><td class=n>1,476</td></tr>
+<tr><td>t_half_hlm</td><td class=n>50</td><td class=n>1,781</td></tr>
+<tr><td>clint_mlm</td><td class=n>48</td><td class=n>865</td></tr>
+<tr><td>t_half_mlm</td><td class=n>42</td><td class=n>1,261</td></tr>
+<tr><td>pk_f_oral</td><td class=n>39</td><td class=n>2,502</td></tr>
+<tr><td>solubility_thermodynamic</td><td class=n>34</td><td class=n>922</td></tr>
+<tr><td>clint_hepatocyte</td><td class=n>32</td><td class=n>1,053</td></tr>
+<tr><td>clint_rlm</td><td class=n>28</td><td class=n>467</td></tr>
+<tr><td>papp_pampa</td><td class=n>24</td><td class=n>638</td></tr>
+<tr><td>pk_t_half</td><td class=n>24</td><td class=n>4,573</td></tr>
+<tr><td>papp_mdck</td><td class=n>24</td><td class=n>976</td></tr>
+<tr><td>pk_vss</td><td class=n>22</td><td class=n>2,272</td></tr>
+<tr><td>herg_inhibition_percent</td><td class=n>20</td><td class=n>433</td></tr>
+<tr><td>herg_ic50</td><td class=n>20</td><td class=n>712</td></tr>
+<tr><td>cyp_inhibition_ic50</td><td class=n>14</td><td class=n>1,493</td></tr>
+<tr><td>stability_plasma</td><td class=n>13</td><td class=n>1,241</td></tr>
+<tr><td>pKa</td><td class=n>10</td><td class=n>392</td></tr>
+<tr><td>stability_chemical</td><td class=n>9</td><td class=n>1,129</td></tr>
+<tr><td>t_half_rlm</td><td class=n>7</td><td class=n>505</td></tr>
+<tr><td>cyp_inhibition_percent</td><td class=n>2</td><td class=n>794</td></tr>
+</tbody></table></div>
+<p><b>Excluded from questions, kept as evidence.</b> Cellular potency (85,735 rows, the largest endpoint here) is not ranked: a cellular IC50 confounds target engagement with permeability, efflux and metabolism, and the label also carries viability, for which more is better. Percent inhibition at a single concentration (24,751 rows) orders compounds only where responses are far apart. logP is held back because neither extreme is better without the paper saying so. All three are still supplied as prior evidence.</p>
+<p>Everything else is asked about where the measurements support it: the counts above are what the corpus yielded, not a quota.</p>
+<h3 class="statline">What is extracted</h3>
+<p>Extraction is deliberately wider than the question set: an endpoint is captured whenever a paper reports it, because it may serve as prior evidence even where it cannot be ranked. These are every endpoint the reader records and how many canonical measurements each holds across the corpus &mdash; 294,032 values in all. An endpoint with no entry in the problems column is extracted and used as evidence only.</p>
+<div class="scroll"><table><thead><tr><th>endpoint</th><th class=n>measured rows</th><th class=n>problems</th><th>role</th></tr></thead><tbody>
+<tr><td>potency_cell</td><td class=n>85,735</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>potency_target</td><td class=n>60,055</td><td class=n>4218</td><td>asked and evidence</td></tr>
+<tr><td>other</td><td class=n>41,279</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>inhibition_percent</td><td class=n>24,751</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>cytotox_ic50</td><td class=n>15,793</td><td class=n>215</td><td>asked and evidence</td></tr>
+<tr><td>selectivity_fold</td><td class=n>9,552</td><td class=n>227</td><td>asked and evidence</td></tr>
+<tr><td>pk_auc</td><td class=n>6,004</td><td class=n>92</td><td>asked and evidence</td></tr>
+<tr><td>pk_cl</td><td class=n>5,011</td><td class=n>69</td><td>asked and evidence</td></tr>
+<tr><td>pk_t_half</td><td class=n>4,573</td><td class=n>24</td><td>asked and evidence</td></tr>
+<tr><td>pk_cmax</td><td class=n>4,348</td><td class=n>70</td><td>asked and evidence</td></tr>
+<tr><td>stability_microsomal</td><td class=n>2,550</td><td class=n>86</td><td>asked and evidence</td></tr>
+<tr><td>pk_f_oral</td><td class=n>2,502</td><td class=n>39</td><td>asked and evidence</td></tr>
+<tr><td>pk_vss</td><td class=n>2,272</td><td class=n>22</td><td>asked and evidence</td></tr>
+<tr><td>logD</td><td class=n>2,190</td><td class=n>101</td><td>asked and evidence</td></tr>
+<tr><td>logP</td><td class=n>2,098</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>t_half_hlm</td><td class=n>1,781</td><td class=n>50</td><td>asked and evidence</td></tr>
+<tr><td>clint_hlm</td><td class=n>1,672</td><td class=n>100</td><td>asked and evidence</td></tr>
+<tr><td>cyp_inhibition_ic50</td><td class=n>1,493</td><td class=n>14</td><td>asked and evidence</td></tr>
+<tr><td>solubility_aqueous</td><td class=n>1,476</td><td class=n>55</td><td>asked and evidence</td></tr>
+<tr><td>papp_caco2</td><td class=n>1,304</td><td class=n>83</td><td>asked and evidence</td></tr>
+<tr><td>t_half_mlm</td><td class=n>1,261</td><td class=n>42</td><td>asked and evidence</td></tr>
+<tr><td>solubility_kinetic</td><td class=n>1,245</td><td class=n>60</td><td>asked and evidence</td></tr>
+<tr><td>stability_plasma</td><td class=n>1,241</td><td class=n>13</td><td>asked and evidence</td></tr>
+<tr><td>efflux_ratio</td><td class=n>1,173</td><td class=n>77</td><td>asked and evidence</td></tr>
+<tr><td>stability_chemical</td><td class=n>1,129</td><td class=n>9</td><td>asked and evidence</td></tr>
+<tr><td>ppb_percent</td><td class=n>1,094</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>clint_hepatocyte</td><td class=n>1,053</td><td class=n>32</td><td>asked and evidence</td></tr>
+<tr><td>papp_mdck</td><td class=n>976</td><td class=n>24</td><td>asked and evidence</td></tr>
+<tr><td>fu_plasma</td><td class=n>972</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>solubility_thermodynamic</td><td class=n>922</td><td class=n>34</td><td>asked and evidence</td></tr>
+<tr><td>clint_mlm</td><td class=n>865</td><td class=n>48</td><td>asked and evidence</td></tr>
+<tr><td>cyp_inhibition_percent</td><td class=n>794</td><td class=n>2</td><td>asked and evidence</td></tr>
+<tr><td>herg_ic50</td><td class=n>712</td><td class=n>20</td><td>asked and evidence</td></tr>
+<tr><td>papp_pampa</td><td class=n>638</td><td class=n>24</td><td>asked and evidence</td></tr>
+<tr><td>bbb_kp</td><td class=n>577</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>t_half_rlm</td><td class=n>505</td><td class=n>7</td><td>asked and evidence</td></tr>
+<tr><td>clint_rlm</td><td class=n>467</td><td class=n>28</td><td>asked and evidence</td></tr>
+<tr><td>herg_inhibition_percent</td><td class=n>433</td><td class=n>20</td><td>asked and evidence</td></tr>
+<tr><td>pKa</td><td class=n>392</td><td class=n>10</td><td>asked and evidence</td></tr>
+<tr><td>mp_celsius</td><td class=n>345</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>kp_uu</td><td class=n>199</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>MIC</td><td class=n>198</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>cyp_induction</td><td class=n>123</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>analytical</td><td class=n>96</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>calculated</td><td class=n>56</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>ames</td><td class=n>43</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>t_half_hepatocyte</td><td class=n>26</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>stability_whole_blood</td><td class=n>19</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>tm_shift</td><td class=n>12</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>mouse heps CLint</td><td class=n>7</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>monkey heps CLint</td><td class=n>4</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>stability_blood</td><td class=n>3</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>pk_tmax</td><td class=n>2</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>log Kow</td><td class=n>1</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>dog heps CLint</td><td class=n>1</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>RAW-Lucia-ISG</td><td class=n>1</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>5a</td><td class=n>1</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>5b</td><td class=n>1</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>5c</td><td class=n>1</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>5d</td><td class=n>1</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>5e</td><td class=n>1</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>papp_gi</td><td class=n>1</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>papp_bbb</td><td class=n>1</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+<tr><td>plasma concentration after intravenous administration</td><td class=n>1</td><td class=n>&mdash;</td><td>evidence only</td></tr>
+</tbody></table></div>
+<h2>6. Evidence levels</h2>
+<p>Compound sets are presented under one or both of two evidence conditions. Where a set appears at both, the molecules, the question and the correct answer are identical between them and only the supplied evidence differs.</p>
+<div class="scroll"><table><thead><tr><th>Level</th><th>Evidence supplied</th></tr></thead><tbody>
+<tr><td>L0</td><td>Target, objective, chemical series, and structural evidence (figures and/or PDB pocket digests) where published. No measured activity.</td></tr>
+<tr><td>L1_lineage</td><td>As L0, plus every result obtained before the earliest of the three compounds was synthesised, measured on the same assay and in the same unit as the question.</td></tr>
+</tbody></table></div>
+<p>Evidence is drawn from across the paper, not from one chemical series, but only from the question's own assay and unit. A result on another readout, such as a counter-screen target, a mutant, a cell assay or a percent-at-one-dose screen, is not supplied, because the claim is results already in hand on this readout. A level requires at least two prior compounds; one value in isolation supports no comparison, and a problem left with fewer than two same-assay results has no L1 level.</p>
+<h2>7. Structural evidence: figures and pocket digests</h2>
+<p>Two kinds of structural evidence are supplied. They come from different places and carry different warrants.</p>
+<h3>Figures from the paper</h3>
+<p>Each PDF is read for its structural figures. A model locates every figure, returns its caption, the compounds it depicts and a classification &mdash; a co-crystal structure, a docked or modelled pose, or neither &mdash; and the figure is cropped from the page at 200&nbsp;dpi. Crops that collapse onto a fragment, and boxes that hold running text rather than artwork, are discarded.</p>
+<p>A figure is shown only if the programme could have had it before the question. It is dated by the latest compound it depicts, and must come from a round strictly earlier than the earliest compound being ranked: a figure from the question's own round shows how that round turned out and is withheld, as is any figure whose caption states a measured result for a compound being ranked. A figure that depicts none of the paper's compounds, such as a reference ligand or the structure a series was designed from, predates the series. Where a paper's compounds were all made together there is no earlier round, and a figure is shown unless it depicts a compound being ranked.</p>
+<h3>Pocket digests from deposited structures</h3>
+<p>A figure shows a pose; it does not say which residues the ligand touches. If a paper solves a co-crystal structure and deposits it in the PDB, the binding site is described in text as well. The deposited mmCIF is loaded, its binding sites enumerated and the primary site taken; protein&ndash;ligand contacts are read from PDBe's Arpeggio annotation of that entry and rendered as a digest naming each contact by the ligand fragment that makes it and the residue that receives it:</p>
+<pre class="digest">Bound ligand: A1C4P_A_803
+  IUPAC: 1-(morpholin-4-yl)-2-sulfanylethan-1-one
+
+H-bond anchors:
+  F1 *C(=O)CS &harr; HIS573.A side-chain (H-bond)
+  F1 *C(=O)CS &harr; TYR745.A side-chain (H-bond)
+Hydrophobic shelf:
+  F1 *C(=O)CS &rarr; PHE583.A side-chain
+Salt bridges / &pi;-stacking / cation-&pi;: none</pre>
+<p>Fragment labels come from deterministic SMARTS matching rather than from a model, so the same structure yields the same digest on every run; where no fragment can be named, the renderer falls back to atom names. Each record keeps its provenance &mdash; entry, site index, ligand key, ligand SMILES, and the versions of the structure stack that produced it &mdash; so a digest can be checked without recomputing it. Digests are computed in a separate environment from the rest of the pipeline, because the structure stack pins an older RDKit and installing both together would silently shift the scaffold decompositions and structure verification that every problem rests on.</p>
+<p>Where the Arpeggio annotation cannot be retrieved for an entry, contacts are computed directly with ProLIF instead. That path is blind to backbone hydrogen bonds, so the digest it yields is weaker; the substitution is recorded against the entry rather than passed off as equivalent.</p>
+<p>A digest is attached only for a structure the paper solved itself, not for an entry it merely cites, and only when that structure was in hand: it is dated by the compound it contains and shown to a question about that round or a later one. A digest is withheld where the structure's own ligand is one of the compounds being ranked.</p>
+<h2>8. Quality control</h2>
+<p>Generated context is rejected unless it satisfies all of the following:</p>
+<ol>
+<li><b>Numerical faithfulness.</b> Every numeral stated must correspond to a value in the facts supplied. Residue numbers, ring locants and counts are identified as such and do not license an activity value.</li>
+<li><b>No disclosure of the answer.</b> The context may not state the measured value of any compound being ranked, name one adjacent to comparative language, or reproduce a sentence that ranks them.</li>
+<li><b>Unit consistency.</b> Since all values are supplied in the endpoint's canonical unit, a second concentration unit in the context indicates an error and the problem is rejected.</li>
+<li><b>No bibliographic identifiers.</b> No title, author, journal or DOI, so that the source paper cannot be retrieved from the prompt.</li>
+</ol>
+<p>In addition, the evidence attached to each problem is checked against two independent references: the single module that determines what evidence a given problem may contain, and the endpoint's declared canonical unit. Two components that agree with each other may both be wrong, so the unit check is deliberately external to the generation path. Candidate problems failing any criterion are discarded and recorded; regeneration is not attempted.</p>
+<p>A candidate problem is also refused before any context is written if a choice has no corroborated identity (its name fails the check in section 2), if two choices print as one molecule, if its evidence rows name different readouts, or if there is no agreed direction in which one value is better.</p>
+<h2>9. Scoring</h2>
+<p>Each problem is a three-way forced choice scored by exact match on the answer letter. There is no model-based judge and no per-problem rubric. Correct answers are distributed evenly across answer positions, so a constant response scores at chance. Accuracy is reported separately by evidence level and by endpoint family, and the headline quantity is the paired difference between L0 and L1_lineage over the compound sets that support both.</p>
+<h2>10. Library-selection problems</h2>
+<p>A secondary problem type presents a chemical scaffold with its variable positions enumerated, together with a set of designed compounds and no measured value for any of them, and asks which subset should be synthesised. Because the candidates are compounds the authors actually made, any subset can be scored exactly against the measured outcome; the consequence is that the candidate set has already been filtered by the authors' own judgement, and all options were considered worth synthesising. These problems carry the same context and the same evidence levels as the forced-choice problems, generated with all candidates withheld. Few papers admit a single clean scaffold decomposition, which is what limits the size of this set.</p>
+<h2>11. Limitations</h2>
+<ul>
+<li>A three-way forced choice has a 33% floor, which constrains headroom at the upper end of model performance. If the benchmark ceases to discriminate between strong models, the appropriate change is to full ranking with pairwise scoring, not additional three-way problems.</li>
+<li>Synthetic order is reconstructed, not observed. A paper that organises its tables by chemotype, not chronology, can yield a "round" that did not correspond to a design cycle. The supporting quotes are published so that this can be checked.</li>
+<li>Structural evidence is gated by round, and the rounds are themselves reconstructed (section 3). A mistaken round would let a structure through or withhold one. Where a paper's tables could not be ordered, its structures cannot be placed in time and its problems are marked as such. Many problems carry neither a figure nor a pocket digest; their structural context is at most the paper's own prose description of the binding pose, and for some it is only the target, the objective and the series.</li>
+<li>The identity check covers the compounds being ranked. A compound whose name failed it can still appear as a row of prior evidence.</li>
+<li>The L0 level is difficult to pose fairly. With no activity data, the only question the structure constrains is a narrow one, and the structural information available is a textual description of the binding pose, not coordinates. A model familiar with the target class may also answer from prior knowledge of the literature, so L0 should be read as a no-data baseline, not as a measure of structure-based reasoning.</li>
+<li>The separation thresholds in section 4 are fixed across assays. A 2-fold pairwise difference within a round is comfortably outside the repeatability of a well-behaved biochemical assay but approaches it for some cell-based readouts, so a minority of problems may turn on a difference that would not reliably reproduce. Thresholds derived per assay class would be preferable. In practice most problems span far more than the threshold requires; the distribution is in section 12.</li>
+<li>The distribution of endpoints reflects the corpus. ADMET problems are comparatively scarce because ADMET tables are scarce in these journals.</li>
+<li>Context is model-generated. The criteria in section 8 exclude fabricated values and disclosure of the answer, but cannot exclude a misleading interpretation attached to a correct value.</li>
+</ul>
+<h2>12. Statistics</h2>
+<p>All figures are computed from the current release. Per-paper properties are tabulated on the <a href="papers.html">paper properties</a> page.</p>
+<h3 class="statline">Corpus</h3>
+<p>Where the papers come from and how many survive to produce a problem.</p>
+<figure class="chart"><svg role="img" viewBox="0 0 680 184" style="max-width:100%;height:auto" aria-label="Attrition of papers through the pipeline"><text x="210.0" y="15" text-anchor="middle" font-size="12.5" fill="var(--muted, #6a6d73)">3816 papers in the corpus</text><line x1="0" y1="22" x2="420" y2="22" stroke="var(--rule, #e2ded6)" stroke-width="1"/><rect x="51.3" y="30" width="317.4" height="34" rx="5" fill="#2a78d6" opacity="1.00"/><text x="210.0" y="51.5" text-anchor="middle" font-size="13" fill="#fff" font-variant-numeric="tabular-nums">2884</text><text x="442" y="51.5" font-size="12.5" fill="currentColor">at least one verified compound<tspan fill="var(--muted, #6a6d73)"> &#183; 76%</tspan></text><path d="M51.3,64 L123.3,80 L296.7,80 L368.7,64 Z" fill="#2a78d6" opacity=".16"/><rect x="123.3" y="80" width="173.5" height="34" rx="5" fill="#2a78d6" opacity="0.86"/><text x="210.0" y="101.5" text-anchor="middle" font-size="13" fill="#fff" font-variant-numeric="tabular-nums">1576</text><text x="442" y="101.5" font-size="12.5" fill="currentColor">design rounds reconstructed<tspan fill="var(--muted, #6a6d73)"> &#183; 41%</tspan></text><path d="M123.3,114 L162.4,130 L257.6,130 L296.7,114 Z" fill="#2a78d6" opacity=".16"/><rect x="162.4" y="130" width="95.2" height="34" rx="5" fill="#2a78d6" opacity="0.72"/><text x="210.0" y="151.5" text-anchor="middle" font-size="13" fill="#fff" font-variant-numeric="tabular-nums">865</text><text x="442" y="151.5" font-size="12.5" fill="currentColor">yielded at least one problem<tspan fill="var(--muted, #6a6d73)"> &#183; 23%</tspan></text></svg><figcaption>Of 3816 papers in the corpus, the number reaching each stage; each is counted separately, so the bars are not strictly nested. The largest loss, 1,308 papers, is between "at least one verified compound" and "design rounds reconstructed". The last stage asks for three compounds from one round, measured on one assay, far enough apart to be distinguishable.</figcaption></figure>
+<div class="scroll"><table><tbody><tr><td>Eur. J. Med. Chem.</td><td class=n>1941</td></tr><tr><td>J. Med. Chem.</td><td class=n>1875</td></tr><tr><td>published 2023</td><td class=n>1</td></tr><tr><td>published 2024</td><td class=n>1369</td></tr><tr><td>published 2025</td><td class=n>1462</td></tr><tr><td>published 2026</td><td class=n>984</td></tr><tr><td>compound records</td><td class=n>104200</td></tr><tr><td>&nbsp;&nbsp;structurally verified</td><td class=n>100206</td></tr><tr><td>measured values</td><td class=n>294032</td></tr><tr><td>distinct PDB entries named in the papers</td><td class=n>5094</td></tr></tbody></table></div>
+<h3 class="statline">Structural evidence</h3>
+<p>Whether the papers behind the problems determined a binding structure themselves, cited one, or had none.</p>
+<figure class="chart"><svg role="img" viewBox="0 0 680 76" style="max-width:100%;height:auto" aria-label="Structural evidence available per paper, by who determined it"><rect x="0.0" y="4" width="104.7" height="22" rx="4" fill="#2a78d6"/><rect x="106.7" y="4" width="356.4" height="22" rx="4" fill="#eb6834"/><rect x="465.1" y="4" width="214.9" height="22" rx="4" fill="#1baf7a"/><rect x="0.0" y="40" width="9" height="9" rx="2" fill="#2a78d6"/><text x="14.0" y="49" font-size="12.5" fill="currentColor">deposited a structure of its own</text><text x="14.0" y="66" font-size="12.5" fill="var(--muted, #6a6d73)" font-variant-numeric="tabular-nums">134 (15%)</text><rect x="226.7" y="40" width="9" height="9" rx="2" fill="#eb6834"/><text x="240.7" y="49" font-size="12.5" fill="currentColor">cited co-crystal or docked pose</text><text x="240.7" y="66" font-size="12.5" fill="var(--muted, #6a6d73)" font-variant-numeric="tabular-nums">456 (53%)</text><rect x="453.3" y="40" width="9" height="9" rx="2" fill="#1baf7a"/><text x="467.3" y="49" font-size="12.5" fill="currentColor">no structure</text><text x="467.3" y="66" font-size="12.5" fill="var(--muted, #6a6d73)" font-variant-numeric="tabular-nums">275 (32%)</text></svg><figcaption>Whether the paper DEPOSITED a structure or only cited one. The distinction decides what may be shown: a binding-pocket digest describes the bound ligand of a deposited complex, and where the entry is somebody else's that ligand is another programme's compound, which appears nowhere in the paper. Digests are therefore restricted to deposited structures; a paper's own docking figures are unaffected, since the docking is the authors' work whatever receptor they used.</figcaption></figure>
+<p class="prov">Of 865 papers, 134 deposited a structure of their own and 158 cited a co-crystal determined elsewhere; 298 docked only. Of 5915 problems, 1407 show figures from the paper and 372 carry a pocket digest, from 94 papers.</p>
+<h3 class="statline">Fold range between choices</h3>
+<p>Ratio between the best and worst of the three measured values.</p>
+<figure class="chart"><svg role="img" viewBox="0 0 680 190" style="max-width:100%;height:auto" aria-label="Distribution of fold range between the best and worst compound"><line x1="34" y1="156" x2="670" y2="156" stroke="var(--rule, #e2ded6)" stroke-width="1"/><text x="79.1" y="171.0" text-anchor="middle" font-size="11" fill="var(--muted, #6a6d73)">2-4x</text><rect x="138.7" y="113.1" width="61.4" height="42.9" rx="4" fill="#2a78d6"/><text x="169.4" y="108.1" text-anchor="middle" font-size="11.5" fill="currentColor" font-variant-numeric="tabular-nums">447</text><text x="169.4" y="171.0" text-anchor="middle" font-size="11" fill="var(--muted, #6a6d73)">4-8x</text><rect x="229.0" y="22.3" width="61.4" height="133.7" rx="4" fill="#2a78d6"/><text x="259.7" y="17.3" text-anchor="middle" font-size="11.5" fill="currentColor" font-variant-numeric="tabular-nums">1392</text><text x="259.7" y="171.0" text-anchor="middle" font-size="11" fill="var(--muted, #6a6d73)">8-16x</text><rect x="319.3" y="20.0" width="61.4" height="136.0" rx="4" fill="#2a78d6"/><text x="350.0" y="15.0" text-anchor="middle" font-size="11.5" fill="currentColor" font-variant-numeric="tabular-nums">1416</text><text x="350.0" y="171.0" text-anchor="middle" font-size="11" fill="var(--muted, #6a6d73)">16-32x</text><rect x="409.6" y="65.1" width="61.4" height="90.9" rx="4" fill="#2a78d6"/><text x="440.3" y="60.1" text-anchor="middle" font-size="11.5" fill="currentColor" font-variant-numeric="tabular-nums">946</text><text x="440.3" y="171.0" text-anchor="middle" font-size="11" fill="var(--muted, #6a6d73)">32-64x</text><rect x="499.9" y="103.8" width="61.4" height="52.2" rx="4" fill="#2a78d6"/><text x="530.6" y="98.8" text-anchor="middle" font-size="11.5" fill="currentColor" font-variant-numeric="tabular-nums">544</text><text x="530.6" y="171.0" text-anchor="middle" font-size="11" fill="var(--muted, #6a6d73)">64-128x</text><rect x="590.2" y="70.5" width="61.4" height="85.5" rx="4" fill="#2a78d6"/><text x="620.9" y="65.5" text-anchor="middle" font-size="11.5" fill="currentColor" font-variant-numeric="tabular-nums">890</text><text x="620.9" y="171.0" text-anchor="middle" font-size="11" fill="var(--muted, #6a6d73)">&gt;128x</text></svg><figcaption>Ratio between the best and worst of the three compounds, excluding logarithmic and percentage endpoints, which are gated on absolute differences. The pairwise criterion of section 4 admits a triple spanning as little as 4-fold; in practice almost none are that close.</figcaption></figure>
+<p class="prov">Narrowest 4.0-fold &middot; median 25.4-fold &middot; widest 24396-fold.</p>
+<h3 class="statline">Problems, evidence and endpoints</h3>
+<p>What the release contains, and how much history a conditioned problem is given.</p>
+<figure class="chart"><svg role="img" viewBox="0 0 680 76" style="max-width:100%;height:auto" aria-label="Problems by evidence condition"><rect x="0.0" y="4" width="308.3" height="22" rx="4" fill="#2a78d6"/><rect x="310.3" y="4" width="369.7" height="22" rx="4" fill="#eb6834"/><rect x="0.0" y="40" width="9" height="9" rx="2" fill="#2a78d6"/><text x="14.0" y="49" font-size="12.5" fill="currentColor">prior results supplied (L1_lineage)</text><text x="14.0" y="66" font-size="12.5" fill="var(--muted, #6a6d73)" font-variant-numeric="tabular-nums">2690 (45%)</text><rect x="340.0" y="40" width="9" height="9" rx="2" fill="#eb6834"/><text x="354.0" y="49" font-size="12.5" fill="currentColor">no measured data (L0)</text><text x="354.0" y="66" font-size="12.5" fill="var(--muted, #6a6d73)" font-variant-numeric="tabular-nums">3225 (55%)</text></svg><figcaption>Share of problems carrying prior experimental results. 956 of 2473 compound sets appear under both conditions and so contribute to the paired comparison; the rest appear under one.</figcaption></figure>
+<figure class="chart"><svg role="img" viewBox="0 0 680 190" style="max-width:100%;height:auto" aria-label="Prior compounds supplied to a conditioned problem"><line x1="34" y1="156" x2="670" y2="156" stroke="var(--rule, #e2ded6)" stroke-width="1"/><rect x="50.9" y="27.8" width="71.6" height="128.2" rx="4" fill="#2a78d6"/><text x="86.7" y="22.8" text-anchor="middle" font-size="11.5" fill="currentColor" font-variant-numeric="tabular-nums">496</text><text x="86.7" y="171.0" text-anchor="middle" font-size="11" fill="var(--muted, #6a6d73)">2-3</text><rect x="156.2" y="58.3" width="71.6" height="97.7" rx="4" fill="#2a78d6"/><text x="192.0" y="53.3" text-anchor="middle" font-size="11.5" fill="currentColor" font-variant-numeric="tabular-nums">378</text><text x="192.0" y="171.0" text-anchor="middle" font-size="11" fill="var(--muted, #6a6d73)">4-6</text><rect x="261.5" y="37.1" width="71.6" height="118.9" rx="4" fill="#2a78d6"/><text x="297.3" y="32.1" text-anchor="middle" font-size="11.5" fill="currentColor" font-variant-numeric="tabular-nums">460</text><text x="297.3" y="171.0" text-anchor="middle" font-size="11" fill="var(--muted, #6a6d73)">7-10</text><rect x="366.9" y="25.7" width="71.6" height="130.3" rx="4" fill="#2a78d6"/><text x="402.7" y="20.7" text-anchor="middle" font-size="11.5" fill="currentColor" font-variant-numeric="tabular-nums">504</text><text x="402.7" y="171.0" text-anchor="middle" font-size="11" fill="var(--muted, #6a6d73)">11-15</text><rect x="472.2" y="71.7" width="71.6" height="84.3" rx="4" fill="#2a78d6"/><text x="508.0" y="66.7" text-anchor="middle" font-size="11.5" fill="currentColor" font-variant-numeric="tabular-nums">326</text><text x="508.0" y="171.0" text-anchor="middle" font-size="11" fill="var(--muted, #6a6d73)">16-20</text><rect x="577.5" y="20.0" width="71.6" height="136.0" rx="4" fill="#2a78d6"/><text x="613.3" y="15.0" text-anchor="middle" font-size="11.5" fill="currentColor" font-variant-numeric="tabular-nums">526</text><text x="613.3" y="171.0" text-anchor="middle" font-size="11" fill="var(--muted, #6a6d73)">21+</text></svg><figcaption>How much history the L1_lineage condition actually supplies: the number of earlier compounds, with their measured results, that the programme held before the three being ranked were made. The minimum admitted is two. The distribution is wide because it reflects how far into a campaign the question sits.</figcaption></figure>
+<figure class="chart"><svg role="img" viewBox="0 0 680 986" style="max-width:100%;height:auto" aria-label="Problems by endpoint"><text x="186" y="21" text-anchor="end" font-size="12.5" fill="currentColor">potency target</text><rect x="196" y="10" width="414.0" height="15" rx="4" fill="#2a78d6"/><text x="618.0" y="21" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">4218</text><text x="186" y="51" text-anchor="end" font-size="12.5" fill="currentColor">selectivity fold</text><rect x="196" y="40" width="22.3" height="15" rx="4" fill="#2a78d6"/><text x="226.3" y="51" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">227</text><text x="186" y="81" text-anchor="end" font-size="12.5" fill="currentColor">cytotox ic50</text><rect x="196" y="70" width="21.1" height="15" rx="4" fill="#2a78d6"/><text x="225.1" y="81" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">215</text><text x="186" y="111" text-anchor="end" font-size="12.5" fill="currentColor">logD</text><rect x="196" y="100" width="9.9" height="15" rx="4" fill="#2a78d6"/><text x="213.9" y="111" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">101</text><text x="186" y="141" text-anchor="end" font-size="12.5" fill="currentColor">clint hlm</text><rect x="196" y="130" width="9.8" height="15" rx="4" fill="#2a78d6"/><text x="213.8" y="141" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">100</text><text x="186" y="171" text-anchor="end" font-size="12.5" fill="currentColor">pk auc</text><rect x="196" y="160" width="9.0" height="15" rx="4" fill="#2a78d6"/><text x="213.0" y="171" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">92</text><text x="186" y="201" text-anchor="end" font-size="12.5" fill="currentColor">stability microsomal</text><rect x="196" y="190" width="8.4" height="15" rx="4" fill="#2a78d6"/><text x="212.4" y="201" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">86</text><text x="186" y="231" text-anchor="end" font-size="12.5" fill="currentColor">papp caco2</text><rect x="196" y="220" width="8.1" height="15" rx="4" fill="#2a78d6"/><text x="212.1" y="231" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">83</text><text x="186" y="261" text-anchor="end" font-size="12.5" fill="currentColor">efflux ratio</text><rect x="196" y="250" width="7.6" height="15" rx="4" fill="#2a78d6"/><text x="211.6" y="261" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">77</text><text x="186" y="291" text-anchor="end" font-size="12.5" fill="currentColor">pk cmax</text><rect x="196" y="280" width="6.9" height="15" rx="4" fill="#2a78d6"/><text x="210.9" y="291" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">70</text><text x="186" y="321" text-anchor="end" font-size="12.5" fill="currentColor">pk cl</text><rect x="196" y="310" width="6.8" height="15" rx="4" fill="#2a78d6"/><text x="210.8" y="321" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">69</text><text x="186" y="351" text-anchor="end" font-size="12.5" fill="currentColor">solubility kinetic</text><rect x="196" y="340" width="5.9" height="15" rx="4" fill="#2a78d6"/><text x="209.9" y="351" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">60</text><text x="186" y="381" text-anchor="end" font-size="12.5" fill="currentColor">solubility aqueous</text><rect x="196" y="370" width="5.4" height="15" rx="4" fill="#2a78d6"/><text x="209.4" y="381" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">55</text><text x="186" y="411" text-anchor="end" font-size="12.5" fill="currentColor">t half hlm</text><rect x="196" y="400" width="4.9" height="15" rx="4" fill="#2a78d6"/><text x="208.9" y="411" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">50</text><text x="186" y="441" text-anchor="end" font-size="12.5" fill="currentColor">clint mlm</text><rect x="196" y="430" width="4.7" height="15" rx="4" fill="#2a78d6"/><text x="208.7" y="441" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">48</text><text x="186" y="471" text-anchor="end" font-size="12.5" fill="currentColor">t half mlm</text><rect x="196" y="460" width="4.1" height="15" rx="4" fill="#2a78d6"/><text x="208.1" y="471" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">42</text><text x="186" y="501" text-anchor="end" font-size="12.5" fill="currentColor">pk f oral</text><rect x="196" y="490" width="3.8" height="15" rx="4" fill="#2a78d6"/><text x="207.8" y="501" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">39</text><text x="186" y="531" text-anchor="end" font-size="12.5" fill="currentColor">solubility thermodynamic</text><rect x="196" y="520" width="3.3" height="15" rx="4" fill="#2a78d6"/><text x="207.3" y="531" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">34</text><text x="186" y="561" text-anchor="end" font-size="12.5" fill="currentColor">clint hepatocyte</text><rect x="196" y="550" width="3.1" height="15" rx="4" fill="#2a78d6"/><text x="207.1" y="561" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">32</text><text x="186" y="591" text-anchor="end" font-size="12.5" fill="currentColor">clint rlm</text><rect x="196" y="580" width="2.7" height="15" rx="4" fill="#2a78d6"/><text x="206.7" y="591" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">28</text><text x="186" y="621" text-anchor="end" font-size="12.5" fill="currentColor">papp pampa</text><rect x="196" y="610" width="2.4" height="15" rx="4" fill="#2a78d6"/><text x="206.4" y="621" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">24</text><text x="186" y="651" text-anchor="end" font-size="12.5" fill="currentColor">pk t half</text><rect x="196" y="640" width="2.4" height="15" rx="4" fill="#2a78d6"/><text x="206.4" y="651" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">24</text><text x="186" y="681" text-anchor="end" font-size="12.5" fill="currentColor">papp mdck</text><rect x="196" y="670" width="2.4" height="15" rx="4" fill="#2a78d6"/><text x="206.4" y="681" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">24</text><text x="186" y="711" text-anchor="end" font-size="12.5" fill="currentColor">pk vss</text><rect x="196" y="700" width="2.2" height="15" rx="4" fill="#2a78d6"/><text x="206.2" y="711" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">22</text><text x="186" y="741" text-anchor="end" font-size="12.5" fill="currentColor">herg inhibition percent</text><rect x="196" y="730" width="2.0" height="15" rx="4" fill="#2a78d6"/><text x="206.0" y="741" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">20</text><text x="186" y="771" text-anchor="end" font-size="12.5" fill="currentColor">herg ic50</text><rect x="196" y="760" width="2.0" height="15" rx="4" fill="#2a78d6"/><text x="206.0" y="771" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">20</text><text x="186" y="801" text-anchor="end" font-size="12.5" fill="currentColor">cyp inhibition ic50</text><rect x="196" y="790" width="1.4" height="15" rx="4" fill="#2a78d6"/><text x="205.4" y="801" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">14</text><text x="186" y="831" text-anchor="end" font-size="12.5" fill="currentColor">stability plasma</text><rect x="196" y="820" width="1.3" height="15" rx="4" fill="#2a78d6"/><text x="205.3" y="831" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">13</text><text x="186" y="861" text-anchor="end" font-size="12.5" fill="currentColor">pKa</text><rect x="196" y="850" width="1.0" height="15" rx="4" fill="#2a78d6"/><text x="205.0" y="861" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">10</text><text x="186" y="891" text-anchor="end" font-size="12.5" fill="currentColor">stability chemical</text><rect x="196" y="880" width="1.0" height="15" rx="4" fill="#2a78d6"/><text x="205.0" y="891" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">9</text><text x="186" y="921" text-anchor="end" font-size="12.5" fill="currentColor">t half rlm</text><rect x="196" y="910" width="1.0" height="15" rx="4" fill="#2a78d6"/><text x="205.0" y="921" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">7</text><text x="186" y="951" text-anchor="end" font-size="12.5" fill="currentColor">cyp inhibition percent</text><rect x="196" y="940" width="1.0" height="15" rx="4" fill="#2a78d6"/><text x="205.0" y="951" font-size="12.5" fill="currentColor" font-variant-numeric="tabular-nums">2</text></svg><figcaption>Endpoint distribution. Potency against the intended target dominates because it is the measurement every paper in the corpus reports.</figcaption></figure>
+<figure class="chart"><svg role="img" viewBox="0 0 680 190" style="max-width:100%;height:auto" aria-label="Design rounds reconstructed per paper"><line x1="34" y1="156" x2="670" y2="156" stroke="var(--rule, #e2ded6)" stroke-width="1"/><rect x="54.2" y="20.0" width="86.0" height="136.0" rx="4" fill="#2a78d6"/><text x="97.2" y="15.0" text-anchor="middle" font-size="11.5" fill="currentColor" font-variant-numeric="tabular-nums">630</text><text x="97.2" y="171.0" text-anchor="middle" font-size="11" fill="var(--muted, #6a6d73)">2</text><rect x="180.6" y="80.7" width="86.0" height="75.3" rx="4" fill="#2a78d6"/><text x="223.6" y="75.7" text-anchor="middle" font-size="11.5" fill="currentColor" font-variant-numeric="tabular-nums">349</text><text x="223.6" y="171.0" text-anchor="middle" font-size="11" fill="var(--muted, #6a6d73)">3</text><rect x="307.0" y="103.5" width="86.0" height="52.5" rx="4" fill="#2a78d6"/><text x="350.0" y="98.5" text-anchor="middle" font-size="11.5" fill="currentColor" font-variant-numeric="tabular-nums">243</text><text x="350.0" y="171.0" text-anchor="middle" font-size="11" fill="var(--muted, #6a6d73)">4</text><rect x="433.4" y="115.8" width="86.0" height="40.2" rx="4" fill="#2a78d6"/><text x="476.4" y="110.8" text-anchor="middle" font-size="11.5" fill="currentColor" font-variant-numeric="tabular-nums">186</text><text x="476.4" y="171.0" text-anchor="middle" font-size="11" fill="var(--muted, #6a6d73)">5</text><rect x="559.8" y="119.7" width="86.0" height="36.3" rx="4" fill="#2a78d6"/><text x="602.8" y="114.7" text-anchor="middle" font-size="11.5" fill="currentColor" font-variant-numeric="tabular-nums">168</text><text x="602.8" y="171.0" text-anchor="middle" font-size="11" fill="var(--muted, #6a6d73)">6</text></svg><figcaption>Design rounds recovered per paper, capped at six. A paper with one round yields no conditioned problems, since nothing precedes its only round.</figcaption></figure>
+<div class="scroll"><table><tbody><tr><td>forced-choice problems</td><td class=n>5915</td></tr><tr><td>&nbsp;&nbsp;structure-activity</td><td class=n>4218</td></tr><tr><td>&nbsp;&nbsp;ADMET</td><td class=n>1697</td></tr><tr><td>compound sets</td><td class=n>2473</td></tr><tr><td>distinct assays</td><td class=n>1249</td></tr><tr><td>L0 problems</td><td class=n>3225</td></tr><tr><td>L1_lineage problems</td><td class=n>2690</td></tr><tr><td>library-selection problems</td><td class=n>125</td></tr><tr><td>&nbsp;&nbsp;library compound sets</td><td class=n>114</td></tr><tr><td>answer distribution</td><td class=n>A&nbsp;1966 / B&nbsp;1978 / C&nbsp;1971</td></tr></tbody></table></div>
+<footer>Generated from a 3816-paper corpus. All counts computed from the current release.</footer>
+</div>
+</body></html>
